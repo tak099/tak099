@@ -50,7 +50,7 @@
    "pillar": "Prompt tips",
    "topic": "The 4-part prompt formula: persona, task, context, format",
    "hook_type": "mistake",
-   "status": "review",
+   "status": "approved",
    "url": "",
    "views_3d": null,
    "normal_views": null
@@ -62,18 +62,26 @@
    "style": "graph",
    "topic": "Turn a messy meeting into an action plan with one prompt",
    "hook_type": "mistake",
-   "status": "review",
+   "status": "approved",
    "url": "",
    "views_3d": null,
    "normal_views": null
+  },
+  {
+   "id": "short5",
+   "date": "2026-12-06",
+   "pillar": "Free tools",
+   "style": "infographic",
+   "topic": "4 free AI tools to make faceless videos: Kokoro, Canva, Clipchamp captions, YouTube Audio Library",
+   "hook_type": "list",
+   "status": "review",
+   "url": "",
+   "views_3d": null,
+   "normal_views": null,
+   "research": "The Hack Guy 200x"
   }
  ],
  "ideas": [
-  {
-   "pillar": "Free tools",
-   "topic": "4 free AI tools to make faceless videos: voice, video, captions, music",
-   "evidence": "The Hack Guy 200x, Crealix AI 274x"
-  },
   {
    "pillar": "Work smarter",
    "topic": "Clip a 1-hour video into Shorts for free with AI (evergreen, no GTA money claims)",

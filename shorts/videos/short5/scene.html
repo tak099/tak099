@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:var(--BG);overflow:hidden;font-family:Inter,"Inter Display",sans-serif}
+#s{position:absolute;inset:0;width:1080px;height:1920px}
+#cap{position:absolute;left:80px;right:80px;top:230px;text-align:center;font-size:66px;line-height:1.14;color:var(--INK);font-weight:400;letter-spacing:-.01em}
+#cap span{display:inline-block;margin:0 .13em}
+#cap b{font-weight:800}
+#cap i{font-style:normal;font-weight:800;color:var(--PINK)}
+#pills{position:absolute;top:120px;left:0;right:0;display:flex;justify-content:center;gap:10px}
+#pills div{font:700 23px Inter;padding:9px 17px;border-radius:30px;background:var(--PILL);color:var(--PILLT);letter-spacing:.04em}
+#pills div.on{background:var(--INK);color:var(--BG)}
+#pills div.done{background:var(--DONE);color:var(--PINK)}
+</style></head>
+<body>
+<svg id="s" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="pills"></div>
+<div id="cap"></div>
+<script>
+{
+const TH={light:{BG:'#ffffff',INK:'#0a2540',PINK:'#ff3d7f',BLUE:'#2b6bff',SOFT:'#e8eefc',GREY:'#c9d3e3',GOLD:'#ffc53d',W:'#ffffff',SCR:'#13355d',PILL:'#eef2f8',PILLT:'#9aa8bd',DONE:'#ffd6e3'},
+dark:{BG:'#0a2540',INK:'#f4f7ff',PINK:'#ff5c8a',BLUE:'#8fd3ff',SOFT:'#163a66',GREY:'#3d5a80',GOLD:'#ffc53d',W:'#0a2540',SCR:'#d9e4f5',PILL:'#163a66',PILLT:'#7f9cc0',DONE:'#5a2340'},
+pop:{BG:'#ffd23f',INK:'#111111',PINK:'#ff006e',BLUE:'#3a86ff',SOFT:'#ffffff',GREY:'#e3b100',GOLD:'#fb8500',W:'#ffffff',SCR:'#2a2a2a',PILL:'#ffe68a',PILLT:'#9c7a00',DONE:'#ffc2dc'}};
+const T=TH[(location.hash||'#light').slice(1)]||TH.light;
+const {BG,INK,PINK,BLUE,SOFT,GREY,GOLD,W,SCR}=T;
+const R=document.documentElement.style;for(const k in T)R.setProperty('--'+k,T[k]);
+const C=x=>x<0?0:x>1?1:x, P=(t,a,d)=>C((t-a)/d), eo=x=>1-Math.pow(1-x,3);
+const eb=x=>{const c=1.70158;return x<=0?0:1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const g=(x,y,s,body,o=1,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" opacity="${o}">${body}</g>`;
+
+const phrases=[[0,2.2,"Want a ^faceless channel?"],[2.2,4.6,"You need *four *things. ^All ^free."],
+[4.6,6.8,"*One: ^Kokoro, a free AI voice."],[6.8,8.4,"*Type your script,"],[8.4,9.8,"*pick a voice,"],
+[9.8,11.4,"and *download the audio."],[11.4,14.0,"Open licence, fine for ^monetized ^channels."],
+[14.0,15.8,"*Two: ^Canva."],[15.8,17.6,"Pick a *vertical template,"],[17.6,19.4,"add your *text and *shapes."],
+[19.4,21.8,"Use items marked ^Free only."],
+[21.8,23.6,"*Three: ^Clipchamp."],[23.6,26.0,"^Auto ^captions turn speech into text,"],[26.0,28.4,"included in the *free personal plan."],
+[28.4,30.8,"*Four: ^YouTube ^Audio ^Library."],[30.8,33.2,"Filter for *attribution *not *required,"],[33.2,35.6,"and it's ^safe for monetized videos."],
+[35.6,38.0,"Four tools. ^Zero ^dollars."],[38.0,40.4,"*Save this for your first video,"],[40.4,44.0,"and follow ^The ^AI ^Shortcut."]];
+
+/* icons, drawn around 0,0 */
+const iMic=()=>`<rect x="-19" y="-54" width="38" height="66" rx="19" fill="${INK}"/><path d="M-34 -6 a34 34 0 0 0 68 0" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><line x1="0" y1="28" x2="0" y2="50" stroke="${INK}" stroke-width="7"/><line x1="-22" y1="52" x2="22" y2="52" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><line x1="-8" y1="-36" x2="8" y2="-36" stroke="${PINK}" stroke-width="5" stroke-linecap="round"/>`;
+const iLayout=()=>`<rect x="-34" y="-54" width="68" height="108" rx="10" fill="${W}" stroke="${INK}" stroke-width="6"/><rect x="-22" y="-40" width="44" height="30" rx="5" fill="${BLUE}"/><rect x="-22" y="0" width="44" height="8" rx="4" fill="${INK}"/><rect x="-22" y="16" width="30" height="8" rx="4" fill="${GREY}"/><circle cx="12" cy="40" r="7" fill="${PINK}"/>`;
+const iCC=()=>`<rect x="-52" y="-38" width="104" height="76" rx="14" fill="${INK}"/><text y="16" text-anchor="middle" font-size="44" font-weight="900" fill="${W}">CC</text>`;
+const iNoteM=()=>`<path d="M-14 26 V-38 L34 -50 V14" fill="none" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/><ellipse cx="-26" cy="28" rx="16" ry="12" fill="${PINK}"/><ellipse cx="22" cy="16" rx="16" ry="12" fill="${PINK}"/>`;
+const iBolt=c=>`<circle r="46" fill="${c}"/><path d="M8 -32 L-18 6 H2 L-8 32 L20 -8 H0Z" fill="${W}"/>`;
+const stamp=(x,y,k,txt='FREE',w=330)=>k<=0?'':g(x,y,1.9-0.9*eb(k),`<rect x="${-w/2}" y="-62" width="${w}" height="124" rx="18" fill="${W}" stroke="${PINK}" stroke-width="12"/><text y="30" text-anchor="middle" font-size="88" font-weight="900" fill="${PINK}" letter-spacing="4">${txt}</text>`,C(k*3),-9);
+const pill=(x,y,k,txt,bg=INK,fg=W)=>{if(k<=0)return'';const w=txt.length*19+70;return g(x,y,eb(k),`<rect x="${-w/2}" y="-36" width="${w}" height="72" rx="36" fill="${bg}"/><text y="12" text-anchor="middle" font-size="34" font-weight="700" fill="${fg}">${txt}</text>`)};
+const spark=(x,y,k,c=GOLD)=>{if(k<=0||k>=1)return'';const s=Math.sin(k*Math.PI);return g(x,y,s*1.2,`<path d="M0 -30 L7 -7 L30 0 L7 7 L0 30 L-7 7 L-30 0 L-7 -7Z" fill="${c}"/>`,s)};
+const wave=(x0,x1,y,amp,ph,col,clip=1)=>{let o='';const n=Math.floor((x1-x0)/16);for(let i=0;i<n*clip;i++){const env=Math.sin(Math.PI*i/n);const h=amp*env*(0.55+0.45*Math.abs(Math.sin(i*0.55+ph*5)));o+=`<rect x="${x0+i*16}" y="${y-h}" width="9" height="${2*h}" rx="4.5" fill="${col}"/>`}return o};
+const floor=y=>`<line x1="60" y1="${y}" x2="1020" y2="${y}" stroke="${GREY}" stroke-width="5" stroke-linecap="round"/>`;
+const cursor=(x,y,k)=>k<=0?'':g(x+(1-eo(k))*200,y+(1-eo(k))*250,1,`<path d="M0 0 L0 70 L18 54 L32 84 L44 78 L30 50 L54 48Z" fill="${W}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`);
+const ripple=(x,y,k)=>k>0&&k<1?`<circle cx="${x}" cy="${y}" r="${20+k*80}" fill="none" stroke="${PINK}" stroke-width="7" opacity="${1-k}"/>`:'';
+const SLOTS=[['Voice',iMic],['Visuals',iLayout],['Captions',iCC],['Music',iNoteM]];
+/* the phone with four slots; filled = how many slots show a check */
+const phone=(x,y,s,filled,t)=>{let o=`<rect x="-230" y="-380" width="460" height="760" rx="56" fill="${INK}"/><rect x="-200" y="-340" width="400" height="680" rx="34" fill="${SOFT}"/><rect x="-50" y="-362" width="100" height="14" rx="7" fill="${SCR}" opacity=".5"/>`;
+ o+=`<circle cy="-230" r="70" fill="${W}" stroke="${GREY}" stroke-width="6"/><text y="-212" text-anchor="middle" font-size="60" font-weight="900" fill="${GREY}">?</text><text y="-120" text-anchor="middle" font-size="30" font-weight="800" fill="${INK}">No face needed</text>`;
+ SLOTS.forEach(([lab,ic],i)=>{const yy=-40+i*96,on=i<filled;o+=`<rect x="-170" y="${yy-38}" width="340" height="76" rx="18" fill="${on?W:BG}" stroke="${on?PINK:GREY}" stroke-width="5" ${on?'':'stroke-dasharray="12 10"'}/>${g(-122,yy,0.42,ic())}<text x="-80" y="${yy+11}" font-size="32" font-weight="800" fill="${on?INK:GREY}">${lab}</text>`+(on?g(128,yy,1,`<circle r="20" fill="${PINK}"/><path d="M-9 0 l6 7 l12 -14" stroke="${W}" stroke-width="5" fill="none" stroke-linecap="round"/>`):'')});
+ return g(x,y,s,o)};
+
+/* scene A: hook, 0 to 4.6 */
+function sA(t){let o='';
+ o+=phone(540,930,eb(P(t,0,0.5))*0.9,0,t);
+ SLOTS.forEach((s,i)=>{o+=g([200,880,200,880][i],[690,690,1180,1180][i],eb(P(t,2.3+i*0.2,0.4))*0.95,`<circle r="78" fill="${W}" stroke="${INK}" stroke-width="6"/>${g(0,0,0.9,s[1]())}`)});
+ o+=pill(540,1400,P(t,3.6,0.4),'$0 total',PINK);
+ return o}
+
+/* scene B: voice, 4.6 to 14.0 */
+function sB(t){const u=t-4.6;let o=floor(1250);
+ const bk=eb(P(u,0.1,0.5));
+ o+=g(540,720,bk,`<rect x="-400" y="-110" width="800" height="220" rx="26" fill="${W}" stroke="${INK}" stroke-width="6"/><text x="-370" y="-62" font-size="26" font-weight="800" fill="${GREY}" letter-spacing="2">YOUR SCRIPT</text>`);
+ const txt='Here are 3 free AI tools...';const n=Math.floor(C((u-2.3)/1.2)*txt.length);
+ if(bk>0)o+=`<text x="170" y="740" font-size="44" font-weight="600" fill="${INK}">${txt.slice(0,n)}</text>`+(u>2.2&&n<txt.length&&Math.floor(u*4)%2?`<rect x="${172+n*20.5}" y="702" width="5" height="50" fill="${PINK}"/>`:'');
+ const vk=P(u,3.9,0.4);
+ if(vk>0){['Heart','Sky','Adam'].forEach((v,i)=>{const sel=u>4.6&&i===0;o+=g(330+i*210,920,eb(P(u,3.9+i*0.12,0.4)),`<rect x="-92" y="-40" width="184" height="80" rx="40" fill="${sel?PINK:SOFT}" stroke="${INK}" stroke-width="5"/><text y="12" text-anchor="middle" font-size="34" font-weight="800" fill="${sel?W:INK}">${v}</text>`)});o+=cursor(370,940,P(u,4.1,0.5))+ripple(345,925,P(u,4.6,0.4))}
+ const dk=P(u,5.3,0.4);
+ if(dk>0){o+=g(0,0,1,wave(190,700,1110,60,u,BLUE,C((u-5.3)/1.0)));o+=g(860,1110,eb(dk),`<circle r="72" fill="${INK}"/><path d="M0 -34 V22 M-24 0 L0 24 L24 0" stroke="${W}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="-30" y1="38" x2="30" y2="38" stroke="${W}" stroke-width="8" stroke-linecap="round"/>`)+spark(950,1020,P(u,6.0,0.8))}
+ o+=stamp(540,1380,P(u,6.9,0.45),'OPEN LICENCE',620);
+ return o}
+
+/* scene C: Canva, 14.0 to 21.8 */
+function sC(t){const u=t-14.0;let o=floor(1250);
+ const fk=eb(P(u,0.1,0.5));
+ o+=g(540,860,fk,`<rect x="-200" y="-340" width="400" height="680" rx="22" fill="${W}" stroke="${INK}" stroke-width="7"/><text y="-372" text-anchor="middle" font-size="30" font-weight="800" fill="${INK}">9 : 16</text>`);
+ const parts=[[540,640,300,170,BLUE,1.9],[540,800,300,40,INK,3.7],[505,860,230,30,GREY,4.0],[540,1000,260,150,GOLD,4.4]];
+ parts.forEach(([x,y,w,h,c,a],i)=>{const k=P(u,a,0.5);if(k>0){const fx=x+(i%2?-380:380)*(1-eo(k));o+=`<rect x="${fx-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h>60?16:h/2}" fill="${c}" opacity="${C(k*2)}"/>`}});
+ if(u>4.6)o+=g(540,1000,1,`<circle r="34" fill="${PINK}"/><path d="M-12 -18 L18 0 L-12 18Z" fill="${W}"/>`,C((u-4.6)*3));
+ const tk=P(u,5.6,0.4);
+ if(tk>0){o+=g(880,720,eb(tk),`<rect x="-80" y="-36" width="160" height="72" rx="36" fill="${PINK}"/><text y="13" text-anchor="middle" font-size="36" font-weight="900" fill="#ffffff">Free</text>`);o+=g(200,720,eb(P(u,5.9,0.4)),`<rect x="-80" y="-36" width="160" height="72" rx="36" fill="${GREY}" stroke="${INK}" stroke-width="4"/><text y="13" text-anchor="middle" font-size="36" font-weight="900" fill="${INK}">Pro</text>`+(u>6.2?`<path d="M-90 0 H90" stroke="${PINK}" stroke-width="12" stroke-linecap="round"/>`:''))}
+ o+=stamp(540,1380,P(u,6.3,0.45));
+ return o}
+
+/* scene D: Clipchamp captions, 21.8 to 28.4 */
+function sD(t){const u=t-21.8;let o=floor(1250);
+ o+=g(540,700,eb(P(u,0.1,0.5)),`<rect x="-400" y="-170" width="800" height="340" rx="22" fill="${INK}"/>`+wave(-330,330,0,90,u,PINK,C((u-0.4)/1.2)));
+ o+=g(540,520,eb(P(u,0.3,0.4)),iCC());
+ const words=['Here','are','3','free','AI','tools'];
+ const ck=P(u,2.0,0.4);
+ if(ck>0){o+=g(540,960,eb(ck),`<rect x="-400" y="-56" width="800" height="112" rx="24" fill="${W}" stroke="${INK}" stroke-width="6"/>`);let x=-360;words.forEach((w,i)=>{const wk=P(u,2.3+i*0.25,0.2);o+=`<text x="${540+x}" y="978" font-size="52" font-weight="900" fill="${i===3?PINK:INK}" opacity="${wk}">${w}</text>`;x+=w.length*30+24})}
+ o+=stamp(540,1180,P(u,4.4,0.45))+pill(540,1310,P(u,4.8,0.4),'Personal plan');
+ return o}
+
+/* scene E: YouTube Audio Library, 28.4 to 35.6 */
+function sE(t){const u=t-28.4;let o=floor(1250);
+ const lk=eb(P(u,0.1,0.5));
+ o+=g(540,820,lk,`<rect x="-380" y="-300" width="760" height="600" rx="28" fill="${W}" stroke="${INK}" stroke-width="6"/><text x="-340" y="-240" font-size="34" font-weight="900" fill="${INK}">Audio Library</text>`);
+ const fk=P(u,2.4,0.4),on=u>3.6;
+ if(fk>0){o+=g(540,640,eb(fk),`<rect x="-340" y="-36" width="680" height="72" rx="36" fill="${on?PINK:SOFT}" stroke="${INK}" stroke-width="4"/><text y="12" text-anchor="middle" font-size="31" font-weight="800" fill="${on?W:INK}">Attribution not required</text>`);o+=cursor(760,650,P(u,2.9,0.6))+ripple(740,640,P(u,3.5,0.4))}
+ for(let i=0;i<4;i++){const k=P(u,0.6+i*0.2,0.4),hide=on&&(i===1||i===3);const y=760+i*95;if(k>0)o+=g(540,y,1,`<rect x="-340" y="-36" width="680" height="72" rx="16" fill="${SOFT}"/>${g(-295,0,0.45,iNoteM())}<rect x="-240" y="-8" width="${[300,220,260,200][i]}" height="16" rx="8" fill="${INK}" opacity=".7"/>`+(hide?'':`<path d="M260 -14 L290 0 L260 14Z" fill="${INK}"/>`)+(hide?`<text x="200" y="10" font-size="22" font-weight="800" fill="${PINK}">CREDIT</text>`:''),C(k*2)*(hide?0.3:1))}
+ const sk=P(u,4.8,0.45);
+ if(sk>0)o+=g(540,1280,eb(sk),`<path d="M0 -86 L72 -58 V4 C72 52 38 80 0 96 C-38 80 -72 52 -72 4 V-58Z" fill="${INK}"/><path d="M-26 6 l18 20 l36 -40" stroke="${W}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)+pill(540,1420,P(u,5.2,0.4),'Monetization OK',PINK);
+ return o}
+
+/* scene F: total, 35.6 to 38.0 */
+function sF(t){const u=t-35.6;let o='';
+ const filled=Math.min(4,Math.floor(u/0.3));
+ o+=phone(540,880,0.9,filled,t);
+ o+=g(540,1360,eb(P(u,1.3,0.5)),`<text y="45" text-anchor="middle" font-size="140" font-weight="900" fill="${PINK}" letter-spacing="-4">$0 total</text>`);
+ o+=spark(250,700,P(u,1.2,0.8))+spark(840,760,P(u,1.35,0.8),BLUE);
+ return o}
+
+/* scene G: call to action, 38.0 to 44 */
+function sG(t){const u=t-38.0;let o='';
+ const dk=P(u,0,0.7),y=380+eb(dk)*480;
+ o+=g(540,u<2.4?y:860-(eo(P(u,2.4,0.4))*90),u<2.4?1:1-0.35*eo(P(u,2.4,0.4)),`<path d="M-90 -130 H90 V130 L0 70 L-90 130Z" fill="${PINK}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M-40 -40 l25 28 l55 -60" stroke="${W}" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+ o+=spark(380,780,P(u,0.6,0.8))+spark(700,740,P(u,0.8,0.8),BLUE);
+ const fk=P(u,2.4,0.45),tap=P(u,3.6,0.3),on=u>3.8;
+ if(fk>0){o+=g(540,1150,eb(fk)*(u>3.6&&u<3.85?0.94:1),`<rect x="-380" y="-80" width="760" height="160" rx="80" fill="${on?PINK:INK}"/>${g(-300,0,1,iBolt(on?INK:PINK))}<text x="-230" y="-8" font-size="46" font-weight="800" fill="${W}">The AI Shortcut</text><text x="-230" y="42" font-size="32" font-weight="600" fill="${W}" opacity=".85">${on?'Following':'Free AI tool tips, 3x a week'}</text>`);
+  o+=cursor(700,1170,P(u,3.0,0.6))+ripple(700,1170,tap)}
+ return o}
+
+const scenes=[[0,4.6,sA],[4.6,14.0,sB],[14.0,21.8,sC],[21.8,28.4,sD],[28.4,35.6,sE],[35.6,38.0,sF],[38.0,44,sG]];
+const S=document.getElementById('s'),CAP=document.getElementById('cap'),PL=document.getElementById('pills');
+const fmtWord=w=>w[0]==='*'?`<b>${w.slice(1)}</b>`:w[0]==='^'?`<i>${w.slice(1)}</i>`:w;
+window.render=t=>{
+ let body='';
+ for(const [a,b,f] of scenes){if(t>=a-0.001&&t<b){const out=P(t,b-0.25,0.25),inn=P(t,a,0.22);const sc=(0.94+0.06*eo(inn))*(1+0.1*out);const bl=(1-inn)*6+out*10;body=`<g transform="translate(540 960) scale(${sc}) translate(-540 -960)" opacity="${a===0?1:C(inn*1.5)*(1-out*0.6)}" style="filter:blur(${bl.toFixed(2)}px)">${f(t)}</g>`}}
+ body+=`<g opacity=".55">${g(470,1560,0.36,iBolt(INK))}<text x="496" y="1570" font-size="28" font-weight="700" fill="${INK}">@TheAIShortcut</text></g>`;
+ S.innerHTML=body;
+ const ph=phrases.find(p=>t>=p[0]&&t<p[1])||phrases[phrases.length-1];
+ const ws=ph[2].split(' '),dur=(ph[1]-ph[0])*0.6;
+ CAP.innerHTML=ws.map((w,i)=>{const k=P(t,ph[0]+i*dur/ws.length,0.16);return `<span style="opacity:${k};transform:translateY(${(1-eo(k))*18}px)">${fmtWord(w)}</span>`}).join('');
+ const chap=t<4.6||t>=35.6?-1:t<14.0?0:t<21.8?1:t<28.4?2:3;
+ PL.style.opacity=chap<0?0:1;
+ PL.innerHTML=['01 · VOICE','02 · VISUALS','03 · CAPTIONS','04 · MUSIC'].map((x,i)=>`<div class="${i===chap?'on':i<chap?'done':''}">${x}</div>`).join('');
+};
+window.DURATION=phrases[phrases.length-1][1];
+window.render(0);
+}
+</script>
+</body></html>
