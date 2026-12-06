@@ -47,6 +47,18 @@ Videos land in `output/`.
 4. Replace the scene functions with new drawings. Use new layouts each time, because YouTube refuses ads on near-identical template videos.
 5. Run `./build.sh short3 dark lofi`.
 
+## Automation (Phase 1)
+
+A scheduled task runs `automation/PLAYBOOK.md` 3 times a week: research, hook bank, strategy, script, fact check, video, frame check, cover and caption, then a phone notification for approval.
+
+| File | Job |
+| --- | --- |
+| `automation/research.py` | Finds outlier Shorts with the YouTube Data API |
+| `automation/qa.py` | Automatic checks, contact sheet and cover frame |
+| `data/content-map.json` | Every Short made, by pillar, plus topic ideas |
+| `data/hook-bank.md` | Winning hook patterns |
+| `data/lessons.md` | What works for this channel (Phase 3) |
+
 ## Folder map
 
 ```
@@ -55,4 +67,5 @@ shorts/
   engine/   render.js, voice.py, music.py, models/ (downloaded by setup.sh, not committed)
   videos/   short1/, short2/ with scene.html and voice-script.txt
   output/   finished MP4s
+  automation/, data/, runs/   the daily pipeline and its memory
 ```

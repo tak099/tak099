@@ -1,0 +1,20 @@
+{
+ "pillars": {
+  "Free tools":   {"mood": "hiphop",   "goal_share": 0.35},
+  "Versus":       {"mood": "synthpop", "goal_share": 0.15},
+  "Prompt tips":  {"mood": "lofi",     "goal_share": 0.25},
+  "Work smarter": {"mood": "guitar",   "goal_share": 0.15},
+  "AI news":      {"mood": "electro",  "goal_share": 0.10}
+ },
+ "shorts": [
+  {"id": "short1", "date": "2026-11-30", "pillar": "Free tools", "topic": "3 free AI tools that replace paid apps (NotebookLM, Clipchamp, Adobe Podcast Enhance)", "hook_type": "money", "status": "ready", "url": "", "views_3d": null, "normal_views": null},
+  {"id": "short2", "date": "2026-12-02", "pillar": "Versus", "topic": "ChatGPT vs Claude vs Gemini: a 30-second test to pick your best AI", "hook_type": "question", "status": "ready", "url": "", "views_3d": null, "normal_views": null}
+ ],
+ "ideas": [
+  {"pillar": "Prompt tips", "topic": "The 4-part prompt formula: role, task, context, format"},
+  {"pillar": "Work smarter", "topic": "Turn a messy meeting into action items in 20 seconds"},
+  {"pillar": "Free tools", "topic": "Free AI tools that remove backgrounds from photos and video"},
+  {"pillar": "Prompt tips", "topic": "One line that makes AI ask you questions before answering"},
+  {"pillar": "Work smarter", "topic": "Write a hard email with AI without sounding like a robot"}
+ ]
+}
