@@ -29,6 +29,13 @@ Builds finished YouTube Shorts (1080 x 1920, 30 fps) for $0: kinetic infographic
 
 Videos land in `output/`.
 
+## Visual styles
+
+| Style | Template | Best for |
+| --- | --- | --- |
+| Kinetic infographic | `videos/short2/scene.html` | Tool lists, comparisons, tips |
+| Graph | `videos/short4/scene.html` | Step-by-step workflows |
+
 ## Music by content pillar
 
 | Pillar | Mood |

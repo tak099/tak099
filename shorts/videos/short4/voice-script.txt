@@ -1,0 +1,21 @@
+SHORT 4: Turn any meeting into a clear action plan (Work smarter, guitar)
+Style: graph (workflow canvas). Voice: af_heart. Length: 37 s.
+
+0.0  Meeting ended.
+1.4  Nobody knows who does what?
+3.2  Here's a two-minute fix.
+4.8  Step one: paste your messy notes
+6.4  into any AI chat.
+8.0  Even half-sentences work.
+9.8  Step two: add this prompt.
+11.6 List the decisions, the action items,
+13.6 who owns each one, and the due date.
+16.0 Step three: ask for a table.
+17.8 Now you have a clear to-do list.
+20.0 Step four: send it to the team
+22.0 while the meeting is still fresh.
+24.4 But check every name and date.
+26.4 AI can get details wrong.
+28.6 Notes in, action plan out.
+31.0 Save this for your next meeting,
+33.4 and follow The AI Shortcut.

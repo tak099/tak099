@@ -60,7 +60,8 @@ Read the top 20 outliers (or the 10 web candidates). Skip anything off-niche (ga
 
 ## Step 6. Style and video agent
 
-1. Copy `videos/short2/scene.html` to `videos/shortN/scene.html`. Keep the theme system, helpers, caption engine, chapter pills and transitions.
+1. Pick a style from `styles` in `data/content-map.json`. Use the graph style for step-by-step workflows and the infographic style for everything else. Never use the same style 3 runs in a row.
+1. Copy the style's template scene to `videos/shortN/scene.html`. Keep the theme system, helpers, caption engine, chapter pills and transitions.
 2. Replace `phrases` with the new script lines and timings. Use `*word` for bold and `^word` for the pink highlight, about one highlight per line.
 3. Replace `CH` and `CHL` with the new chapters.
 4. Write new scene functions for this topic. Use different layouts from the last 2 Shorts: rotate between devices, cards, charts, timelines, checklists, before and after splits and diagrams. Use generic shapes for products. Do not draw real company logos.

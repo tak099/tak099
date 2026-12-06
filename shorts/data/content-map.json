@@ -54,13 +54,21 @@
    "url": "",
    "views_3d": null,
    "normal_views": null
+  },
+  {
+   "id": "short4",
+   "date": "2026-12-06",
+   "pillar": "Work smarter",
+   "style": "graph",
+   "topic": "Turn a messy meeting into an action plan with one prompt",
+   "hook_type": "mistake",
+   "status": "review",
+   "url": "",
+   "views_3d": null,
+   "normal_views": null
   }
  ],
  "ideas": [
-  {
-   "pillar": "Work smarter",
-   "topic": "Turn a messy meeting into action items in 20 seconds"
-  },
   {
    "pillar": "Free tools",
    "topic": "Free AI tools that remove backgrounds from photos and video"
@@ -78,5 +86,9 @@
   "income": "Shorts + long-form (decided 2026-12-06)",
   "reason": "YPP entry for new channels from 2027-02-01: 1,000 subs plus 8,000 watch hours in 365 days, or 20M Shorts views in 90 days",
   "long_form": "one 5 to 8 minute video a week, format to be designed after competitor research"
+ },
+ "styles": {
+  "infographic": "videos/short2/scene.html (kinetic infographic, navy)",
+  "graph": "videos/short4/scene.html (workflow canvas with nodes, pill captions). Best for step-by-step workflows."
  }
 }

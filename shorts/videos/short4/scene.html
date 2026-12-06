@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Style: "graph". A workflow canvas with nodes, connectors, a panning camera and pill captions. -->
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:#121218;overflow:hidden;font-family:Inter,sans-serif}
+#s{position:absolute;inset:0;width:1080px;height:1920px}
+#title{position:absolute;top:250px;left:0;right:0;text-align:center;font:900 66px/1.04 "Inter Display",Inter;letter-spacing:-.01em;text-transform:uppercase;color:#f4f4f8}
+#title .a{color:#ff5c8a}
+#capwrap{position:absolute;left:0;right:0;top:1395px;text-align:center}
+#cap{display:inline-block;max-width:900px;background:#fff;border-radius:28px;padding:20px 34px 24px;font:900 58px/1.12 Inter;letter-spacing:-.015em;color:#16161d;box-shadow:0 10px 40px rgba(0,0,0,.45);transform-origin:50% 50%}
+#cap span{display:inline-block;margin:0 .1em}
+#cap span.off{color:#c8c8d2}
+#cap span.hl{color:#ff5c8a}
+</style></head>
+<body>
+<svg id="s" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="title"><div class="a">Turn any meeting</div><div>into a clear action plan</div></div>
+<div id="capwrap"><div id="cap"></div></div>
+<script>
+{
+const BG='#121218',PANEL='#181928',DOT='#2c2e48',CARD='#1d1e2c',CARD2='#24263a',TXT='#f4f4f8',SUB='#8f91a8',
+ PINK='#ff5c8a',GREEN='#3ddc84',PURP='#7c6cf0',PDIM='#4a4472',GOLD='#ffc53d',BLUE='#8fd3ff';
+const C=x=>x<0?0:x>1?1:x, P=(t,a,d)=>C((t-a)/d), eo=x=>1-Math.pow(1-x,3), es=x=>x*x*(3-2*x);
+const eb=x=>{const c=1.70158;return x<=0?0:1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const g=(x,y,s,body,o=1)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}">${body}</g>`;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+const phrases=[[0,1.4,"Meeting ended."],[1.4,3.2,"^Nobody knows who does what?"],[3.2,4.8,"Here's a ^two-minute fix."],
+[4.8,6.4,"*Step *one: paste your ^messy ^notes"],[6.4,8.0,"into any AI chat."],[8.0,9.8,"Even ^half-sentences work."],
+[9.8,11.6,"*Step *two: add this ^prompt."],[11.6,13.6,"List the ^decisions, the ^action ^items,"],[13.6,16.0,"who ^owns each one, and the ^due ^date."],
+[16.0,17.8,"*Step *three: ask for a ^table."],[17.8,20.0,"Now you have a ^clear ^to-do ^list."],
+[20.0,22.0,"*Step *four: ^send ^it to the team"],[22.0,24.4,"while the meeting is ^still ^fresh."],
+[24.4,26.4,"But ^check every name and date."],[26.4,28.6,"AI can get ^details ^wrong."],
+[28.6,31.0,"^Notes ^in, ^action ^plan ^out."],[31.0,33.4,"*Save this for your next meeting,"],[33.4,37.0,"and follow ^The ^AI ^Shortcut."]];
+
+/* ---------- icons, drawn in a 76 x 76 box centred on 0,0 ---------- */
+const IC={
+ alert:c=>`<path d="M0 -24 L24 20 H-24Z" fill="none" stroke="${c}" stroke-width="6" stroke-linejoin="round"/><line x1="0" y1="-8" x2="0" y2="6" stroke="${c}" stroke-width="6" stroke-linecap="round"/><circle cy="14" r="3.5" fill="${c}"/>`,
+ notes:c=>`<rect x="-18" y="-24" width="36" height="48" rx="6" fill="none" stroke="${c}" stroke-width="5"/>`+[-10,0,10].map(y=>`<line x1="-9" y1="${y}" x2="${y===10?2:9}" y2="${y}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`).join(''),
+ prompt:c=>`<path d="M-18 -12 L-4 0 L-18 12" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><line x1="2" y1="14" x2="20" y2="14" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`,
+ table:c=>`<rect x="-22" y="-20" width="44" height="40" rx="6" fill="none" stroke="${c}" stroke-width="5"/><line x1="-22" y1="-6" x2="22" y2="-6" stroke="${c}" stroke-width="5"/><line x1="-6" y1="-20" x2="-6" y2="20" stroke="${c}" stroke-width="4"/><line x1="-22" y1="7" x2="22" y2="7" stroke="${c}" stroke-width="3"/>`,
+ send:c=>`<path d="M-22 -2 L22 -20 L10 22 L0 4Z" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round"/><line x1="0" y1="4" x2="22" y2="-20" stroke="${c}" stroke-width="4"/>`,
+ eye:c=>`<path d="M-24 0 Q0 -24 24 0 Q0 24 -24 0Z" fill="none" stroke="${c}" stroke-width="5"/><circle r="8" fill="${c}"/>`,
+ bolt:c=>`<path d="M5 -24 L-14 4 H0 L-6 24 L14 -6 H0Z" fill="${c}"/>`,
+ check:c=>`<path d="M-12 0 l8 9 l16 -18" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`
+};
+
+/* ---------- the graph: nodes in world coordinates ---------- */
+const N=[
+ {x:0,   y:0,   t:'Meeting ended', s:'Nobody owns anything',   ic:'alert',  on:0,    done:4.8},
+ {x:640, y:-90, t:'Messy notes',   s:'Paste into any AI chat', ic:'notes',  on:4.8,  done:9.8},
+ {x:1280,y:0,   t:'Action prompt', s:'Decisions, owners, dates',ic:'prompt',on:9.8,  done:16.0},
+ {x:1920,y:-90, t:'To-do table',   s:'Who, what, when',        ic:'table',  on:16.0, done:20.0},
+ {x:2560,y:0,   t:'Send to team',  s:'While it is fresh',      ic:'send',   on:20.0, done:24.4},
+ {x:3200,y:-90, t:'Human check',   s:'Names and dates',        ic:'eye',    on:24.4, done:28.6}];
+const NW=460,NH=128;
+
+const nodeSVG=(n,t)=>{
+ const st=t>=n.done?'done':t>=n.on?'on':'wait';
+ const col=st==='done'?GREEN:st==='on'?PINK:PDIM;
+ const pop=st==='on'?eb(P(t,n.on+0.15,0.45)):1;
+ const glow=st==='on'?`<rect x="${-NW/2-10}" y="${-NH/2-10}" width="${NW+20}" height="${NH+20}" rx="34" fill="none" stroke="${PINK}" stroke-width="14" opacity="${0.18+0.1*Math.sin(t*5)}"/>`:'';
+ const badge=st==='done'?g(NW/2-6,-NH/2+6,eb(P(t,n.done,0.4)),`<circle r="22" fill="${GREEN}"/>${g(0,0,0.75,IC.check(BG))}`):'';
+ const dotC=st==='on'?`<circle cx="${NW/2-6}" cy="${-NH/2+6}" r="13" fill="${BG}" stroke="${PINK}" stroke-width="4"/>`:'';
+ return g(n.x,n.y,0.94+0.06*pop,`${glow}<rect x="${-NW/2}" y="${-NH/2}" width="${NW}" height="${NH}" rx="26" fill="${CARD}" stroke="${col}" stroke-width="5"/>`+
+  `<rect x="${-NW/2+24}" y="-38" width="76" height="76" rx="18" fill="${st==='wait'?CARD2:'#ffffff'}"/>${g(-NW/2+62,0,1,IC[n.ic](st==='wait'?SUB:st==='done'?'#1a7f4b':PINK))}`+
+  `<text x="${-NW/2+124}" y="-4" font-size="38" font-weight="800" fill="${st==='wait'?SUB:TXT}">${n.t}</text><text x="${-NW/2+124}" y="36" font-size="25" font-weight="500" fill="${SUB}">${n.s}</text>${badge}${dotC}`)};
+
+/* connector from node a to node b, drawn as it becomes active */
+const edgeSVG=(a,b,t)=>{
+ const x1=a.x+NW/2,y1=a.y,x2=b.x-NW/2,y2=b.y,mx=(x1+x2)/2;
+ const d=`M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`;
+ const k=es(P(t,b.on-0.35,0.75)),L=260;
+ let o=`<path d="${d}" fill="none" stroke="${PDIM}" stroke-width="5" stroke-dasharray="6 12" stroke-linecap="round"/>`;
+ if(k>0)o+=`<path d="${d}" fill="none" stroke="${GREEN}" stroke-width="6" stroke-linecap="round" pathLength="${L}" stroke-dasharray="${L*k} ${L}"/>`;
+ if(k>0&&k<1){const u=k,ix=(1-u)**3*x1+3*(1-u)**2*u*mx+3*(1-u)*u*u*mx+u**3*x2,iy=(1-u)**3*y1+3*(1-u)**2*u*y1+3*(1-u)*u*u*y2+u**3*y2;o+=`<circle cx="${ix}" cy="${iy}" r="11" fill="#fff"/>`}
+ o+=`<circle cx="${x1}" cy="${y1}" r="8" fill="${t>=a.done?GREEN:PDIM}"/><circle cx="${x2}" cy="${y2}" r="8" fill="${t>=b.on?GREEN:PDIM}"/>`;
+ return o};
+
+/* ---------- detail cards, one per step ---------- */
+const card=(x,y,w,h,k,head,ic,body,o=1)=>k<=0?'':g(x,y,0.9+0.1*eb(k),`<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="24" fill="${CARD}" stroke="#34364f" stroke-width="3"/>`+
+ `<rect x="${-w/2+24}" y="${-h/2+22}" width="44" height="44" rx="11" fill="#fff"/>${g(-w/2+46,-h/2+44,0.55,IC[ic](PINK))}<text x="${-w/2+82}" y="${-h/2+54}" font-size="30" font-weight="800" fill="${TXT}">${head}</text>`+body,C(k*2)*o);
+const fade=(t,n)=>1-P(t,n.done+0.1,0.4);
+const ptag=(x,y,k,txt,c,fg=BG)=>{if(k<=0)return'';const w=txt.length*17+54;return g(x,y,eb(k),`<rect x="${-w/2}" y="-30" width="${w}" height="60" rx="30" fill="${c}"/><text y="10" text-anchor="middle" font-size="29" font-weight="800" fill="${fg}">${txt}</text>`)};
+
+function details(t){let o='';
+ /* 0: hook */
+ {const n=N[0],f=fade(t,n);
+  [['Who?',-150,-250,0.3],['What?',60,-300,0.5],['When?',230,-230,0.7]].forEach(([q,dx,dy,a])=>{const k=P(t,a+0.4,0.4);
+   if(k>0)o+=g(n.x+dx,n.y+dy+Math.sin(t*3+a*9)*6,eb(k),`<rect x="-92" y="-38" width="184" height="76" rx="20" fill="${CARD2}" stroke="${PURP}" stroke-width="4"/><text y="13" text-anchor="middle" font-size="36" font-weight="800" fill="${TXT}">${q}</text>`,f)});
+  o+=g(0,0,1,ptag(n.x,n.y+140,P(t,3.3,0.45),'2-minute fix',GREEN),f)}
+ /* 1: messy notes */
+ {const n=N[1],k=P(t,n.on+0.45,0.45),f=fade(t,n);
+  const lines=['jen - budget thing??','launch fri?? or mon','sam: slides','ask IT re access ...'];
+  o+=card(n.x,n.y-330,540,290,k,'Meeting notes','notes',lines.map((l,i)=>{const lk=P(t,n.on+0.7+i*0.25,0.3);return `<text x="-232" y="${-36+i*50}" font-size="31" font-style="italic" font-weight="500" fill="#c9cbe0" opacity="${lk}">${esc(l)}</text>`+
+   (t>8.2&&i%2===0?`<path d="M-232 ${-24+i*50} q12 8 24 0 t24 0 t24 0 t24 0 t24 0 t24 0" fill="none" stroke="${PINK}" stroke-width="4" stroke-dasharray="${200*P(t,8.2+i*0.15,0.5)} 300"/>`:'')}).join(''),f)}
+ /* 2: the prompt */
+ {const n=N[2],k=P(t,n.on+0.45,0.45),f=fade(t,n);
+  const parts=[['List the ',0],['decisions',11.8],[', ',0],['action items',12.6],[',',0],['\n',0],['the ',0],['owner',14.1],[' and ',0],['due date',15.0],['\n',0],['for each one.',0]];
+  const typed=Math.floor(C((t-n.on-0.8)/1.4)*80);let cnt=0,row=0,xs=0,body='';
+  for(const [s,hl] of parts){if(s==='\n'){row++;xs=0;continue}const vis=s.slice(0,Math.max(0,typed-cnt));cnt+=s.length;
+   if(vis)body+=`<text x="${-250+xs}" y="${-24+row*50}" font-family="JetBrains Mono" style="white-space:pre" font-size="31" font-weight="700" fill="${hl&&t>=hl?PINK:'#dfe1f2'}">${esc(vis)}</text>`;xs+=s.length*18.6}
+  if(typed<80&&Math.floor(t*3)%2)body+=`<rect x="${-250+xs}" y="${-50+row*50}" width="14" height="34" fill="${PINK}"/>`;
+  o+=card(n.x,n.y+330,580,280,k,'Prompt','prompt',body,f)}
+ /* 3: the table */
+ {const n=N[3],k=P(t,n.on+0.45,0.45),f=fade(t,n);
+  const rows=[['Jen','Final budget','Wed'],['Sam','Launch slides','Thu'],['Ali','IT access','Fri']];
+  let b=`<line x1="-240" y1="-38" x2="240" y2="-38" stroke="#34364f" stroke-width="3"/>`+['WHO','WHAT','WHEN'].map((h,i)=>`<text x="${[-232,-110,140][i]}" y="-52" font-size="22" font-weight="800" fill="${SUB}" letter-spacing="2">${h}</text>`).join('');
+  rows.forEach((r,i)=>{const rk=P(t,17.9+i*0.4,0.35);b+=`<g opacity="${rk}" transform="translate(${(1-eo(rk))*30} 0)">`+r.map((c,j)=>`<text x="${[-232,-110,140][j]}" y="${2+i*52}" font-size="30" font-weight="${j===0?800:600}" fill="${j===0?BLUE:TXT}">${c}</text>`).join('')+`</g>`});
+  o+=card(n.x,n.y-330,540,300,k,'Action plan','table',b,f)}
+ /* 4: send */
+ {const n=N[4],k=P(t,n.on+0.45,0.45),f=fade(t,n);
+  let b=`<rect x="-240" y="-40" width="480" height="64" rx="16" fill="${CARD2}"/><text x="-220" y="2" font-size="27" font-weight="600" fill="#dfe1f2">To: Team · Action plan</text>`;
+  const sk=P(t,21.4,0.4);b+=ptag(150,72,sk,'Sent',GREEN);
+  [['J',BLUE],['S',GOLD],['A',PINK]].forEach(([l,c],i)=>{const ak=P(t,22.1+i*0.3,0.35);if(ak>0)b+=g(-200+i*84,74,eb(ak),`<circle r="30" fill="${c}"/><text y="10" text-anchor="middle" font-size="28" font-weight="900" fill="${BG}">${l}</text>`+g(22,22,0.42,`<circle r="22" fill="${GREEN}"/>${IC.check(BG)}`))});
+  o+=card(n.x,n.y+330,560,270,k,'Message','send',b,f)}
+ /* 5: human check */
+ {const n=N[5],k=P(t,n.on+0.45,0.45),f=fade(t,n);
+  const rows=[['Jen','Final budget','Wed'],['Sam','Launch slides','Thu'],['Ali','IT access','Fri']];
+  const fix=P(t,27.4,0.4);
+  let b=rows.map((r,i)=>r.map((c,j)=>{let txt=c,col=j===0?BLUE:TXT;if(i===1&&j===2){col=fix>0?GREEN:PINK;txt=fix>0?'Fri':'Thu'}
+   return `<text x="${[-232,-110,140][j]}" y="${-26+i*52}" font-size="30" font-weight="${j===0?800:600}" fill="${col}">${txt}</text>`}).join('')).join('');
+  const mk=P(t,25.4,0.6);if(mk>0)b+=g(160+(1-eo(mk))*120,8+(1-eo(mk))*-60,1,`<circle r="34" fill="none" stroke="${GOLD}" stroke-width="7"/><line x1="24" y1="24" x2="50" y2="50" stroke="${GOLD}" stroke-width="9" stroke-linecap="round"/>`,C(mk*2));
+  b+=ptag(0,118,P(t,26.6,0.4),'AI can get details wrong',GOLD);
+  o+=card(n.x,n.y-330,540,320,k,'Double-check','eye',b,f)}
+ return o}
+
+/* ---------- camera: [time, x, y, zoom] ---------- */
+const CAM=[[0,0,-90,1.08],[4.5,0,-90,1.08],[5.4,640,-260,1]];
+for(let i=2;i<N.length;i++){const n=N[i],up=i%2===1;CAM.push([n.on-0.3,N[i-1].x,N[i-1].y+(up?150:-170),1]);CAM.push([n.on+0.6,n.x,n.y+(up?-170:150),1])}
+CAM.push([28.5,3200,-260,1],[29.1,380,-45,0.56],[31.0,2820,-45,0.56],[37,2820,-45,0.56]);
+const cam=t=>{let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;const [a,...A]=CAM[i],[b,...B]=CAM[i+1];const k=es(C((t-a)/(b-a||1)));return A.map((v,j)=>v+(B[j]-v)*k)};
+
+/* ---------- final call to action ---------- */
+function cta(t){if(t<31)return'';let o='';const k=eb(P(t,31.0,0.5));
+ const sv=t>=32.2,fl=t>=34.9;
+ o+=g(540,860,0.9+0.1*k,`<rect x="-400" y="-190" width="800" height="380" rx="34" fill="${CARD}" stroke="#34364f" stroke-width="4"/>`+
+  `<rect x="-360" y="-150" width="64" height="64" rx="16" fill="${PINK}"/>${g(-328,-118,0.9,IC.bolt('#fff'))}<text x="-276" y="-124" font-size="34" font-weight="800" fill="${TXT}">The AI Shortcut</text><text x="-276" y="-86" font-size="24" font-weight="500" fill="${SUB}">now</text>`+
+  `<rect x="-360" y="-50" width="720" height="90" rx="20" fill="${CARD2}"/><text x="-330" y="8" font-size="32" font-weight="600" fill="#dfe1f2">Save this for your next meeting</text>`+
+  `<rect x="-360" y="70" width="350" height="84" rx="20" fill="${sv?GREEN:CARD2}"/><text x="-185" y="124" text-anchor="middle" font-size="32" font-weight="800" fill="${sv?BG:TXT}">${sv?'Saved':'Save'}</text>`+
+  `<rect x="10" y="70" width="350" height="84" rx="20" fill="${fl?PINK:CARD2}"/><text x="185" y="124" text-anchor="middle" font-size="32" font-weight="800" fill="${fl?'#fff':TXT}">${fl?'Following':'Follow'}</text>`,C(k*2));
+ const ck=P(t,33.9,0.8);if(ck>0&&t<36){const cx=725+(1-eo(ck))*180,cy=972+(1-eo(ck))*260;o+=g(cx,cy,1,`<path d="M0 0 L0 64 L16 50 L29 77 L40 72 L27 46 L49 44Z" fill="#fff" stroke="${BG}" stroke-width="4" stroke-linejoin="round"/>`)}
+ const tap=P(t,34.8,0.4);if(tap>0&&tap<1)o+=`<circle cx="725" cy="972" r="${20+tap*90}" fill="none" stroke="${PINK}" stroke-width="7" opacity="${1-tap}"/>`;
+ return o}
+
+/* ---------- render ---------- */
+const S=document.getElementById('s'),CAP=document.getElementById('cap');
+let grid='';for(let y=-2000;y<=2000;y+=48)for(let x=-1400;x<=4800;x+=48)grid+=`M${x} ${y}h0.01`;
+window.render=t=>{
+ const [cx,cy,z]=cam(t);
+ let world=`<path d="${grid}" stroke="${DOT}" stroke-width="5" stroke-linecap="round"/>`;
+ for(let i=0;i<N.length-1;i++)world+=edgeSVG(N[i],N[i+1],t);
+ world+=N.map(n=>nodeSVG(n,t)).join('')+details(t);
+ const ov=P(t,31.0,0.5);
+ let o=`<rect width="1080" height="1920" fill="${BG}"/><defs><clipPath id="band"><rect x="0" y="440" width="1080" height="840" rx="0"/></clipPath></defs>`+
+  `<rect x="0" y="440" width="1080" height="840" fill="${PANEL}"/><line x1="0" y1="440" x2="1080" y2="440" stroke="#2a2c44" stroke-width="3"/><line x1="0" y1="1280" x2="1080" y2="1280" stroke="#2a2c44" stroke-width="3"/>`+
+  `<g clip-path="url(#band)"><g opacity="${1-0.75*ov}" transform="translate(540 860) scale(${z}) translate(${-cx} ${-cy})">${world}</g>${cta(t)}</g>`;
+ o+=`<g opacity=".6">${g(458,1690,0.6,IC.bolt(PINK))}<text x="480" y="1700" font-size="28" font-weight="700" fill="${SUB}">@TheAIShortcut</text></g>`;
+ S.innerHTML=o;
+ const ph=phrases.find(p=>t>=p[0]&&t<p[1])||phrases[phrases.length-1];
+ const ws=ph[2].split(' '),dur=(ph[1]-ph[0])*0.75;
+ CAP.style.transform=`scale(${0.9+0.1*eb(P(t,ph[0],0.25))})`;
+ CAP.innerHTML=ws.map((w,i)=>{const on=t>=ph[0]+i*dur/ws.length;const hl=w[0]==='^',bare=w.replace(/^[*^]/,'');return `<span class="${!on?'off':hl?'hl':''}">${esc(bare)}</span>`}).join('');
+};
+window.DURATION=phrases[phrases.length-1][1];
+window.render(0);
+}
+</script>
+</body></html>
