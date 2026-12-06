@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#222}.p{width:800px;height:800px;position:relative;overflow:hidden}.b{width:2560px;height:1440px;position:relative;overflow:hidden}svg{position:absolute;inset:0}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<radialGradient id="bg" cx=".35" cy=".45" r=".9"><stop offset="0" stop-color="#11305A"/><stop offset="1" stop-color="#081A33"/></radialGradient>
+<!-- symbols drawn in a 200x200 box centred on 0,0 -->
+<g id="sA"><!-- A seat at the desk: a person (head + shoulders) at a desk -->
+ <circle cx="0" cy="-48" r="30" fill="#FF5C8A"/>
+ <path d="M-58 32 A58 58 0 0 1 58 32Z" fill="#8FD3FF"/>
+ <rect x="-90" y="40" width="180" height="26" rx="13" fill="#F4F7FF"/>
+ <rect x="-62" y="74" width="20" height="26" rx="6" fill="#FFC53D"/><rect x="42" y="74" width="20" height="26" rx="6" fill="#FFC53D"/>
+</g>
+<g id="sB"><!-- Open door: an arch (free access) with the AI spark inside -->
+ <path d="M-70 90 V-10 A70 70 0 0 1 70 -10 V90Z" fill="#8FD3FF"/>
+ <path d="M-40 90 V-4 A40 40 0 0 1 40 -4 V90Z" fill="#081A33"/>
+ <path d="M0 -6 L10 18 L34 28 L10 38 L0 62 L-10 38 L-34 28 L-10 18Z" fill="#FF5C8A"/>
+ <rect x="-90" y="88" width="180" height="16" rx="8" fill="#FFC53D"/>
+</g>
+<g id="sC"><!-- Steps of learning: three rising shapes on the desk -->
+ <rect x="-84" y="10" width="44" height="60" rx="22" fill="#8FD3FF"/>
+ <rect x="-22" y="-30" width="44" height="100" rx="22" fill="#FFC53D"/>
+ <circle cx="62" cy="-62" r="24" fill="#FF5C8A"/>
+ <rect x="40" y="-24" width="44" height="94" rx="22" fill="#FF5C8A"/>
+ <rect x="-100" y="78" width="200" height="18" rx="9" fill="#F4F7FF"/>
+</g>
+</defs></svg>
+<script>
+const banner=(id)=>`<svg viewBox="0 0 2560 1440"><rect width="2560" height="1440" fill="url(#bg)"/>
+<g opacity=".07"><use href="#${id}" transform="translate(2330 260) scale(2.2) rotate(-12)"/><use href="#${id}" transform="translate(230 1210) scale(1.8) rotate(10)"/></g>
+<g transform="translate(720 705) scale(1.15)"><use href="#${id}"/></g>
+<text x="900" y="700" font-family="Inter Display" font-size="120" font-weight="800" fill="#F4F7FF" letter-spacing="-3">The <tspan fill="#FF5C8A">Free</tspan> AI Desk</text>
+<text x="904" y="782" font-family="Inter" font-size="46" font-weight="500" fill="#9FB4D0">AI, made clear for everyone.</text></svg>`;
+const prof=(id)=>`<svg viewBox="0 0 800 800"><rect width="800" height="800" fill="url(#bg)"/><g transform="translate(400 395) scale(2.55)"><use href="#${id}"/></g></svg>`;
+for(const k of ['A','B','C']){document.body.insertAdjacentHTML('beforeend',`<div id="p${k}" class="p">${prof('s'+k)}</div><div id="b${k}" class="b">${banner('s'+k)}</div>`)}
+</script></body></html>

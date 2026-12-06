@@ -4,14 +4,20 @@ Launch day: Monday 7 December 2026. Posting time: 7 PM Riyadh time, Mon, Wed and
 
 ## Files
 - profile-picture-800.png: profile picture, 800 x 800. YouTube shows it as a circle.
-- banner-2560x1440.png: channel banner. The name and tagline sit inside the mobile safe area.
+- banner-2560x1440.png: channel banner. The symbol, name and tagline sit inside the mobile safe area.
+
+## Brand
+- Symbol: Steps up. Three rounded shapes rising on a desk line, with the pink spark at the top. Meaning: you learn AI one step at a time, and anyone can climb.
+- Tagline: AI, made clear for everyone.
+- Colours: navy #081A33 to #11305A, pink #FF5C8A, sky blue #8FD3FF, amber #FFC53D, off-white #F4F7FF.
+- Type: Inter Display ExtraBold for the name, Inter Medium for the tagline. "Free" is always pink.
 
 ## Channel name and handle
 - Name: The Free AI Desk
 - Handle: @TheFreeAIDesk (checked 6 Dec 2026, looked free. Claim it first, before anything else.)
 
 ## About text (paste into Channel description)
-Free AI tools and tips that save you time.
+AI, made clear for everyone.
 
 Every Monday, Wednesday and Friday, you get one short, clear lesson: a free tool, a better prompt or a faster way to work.
 

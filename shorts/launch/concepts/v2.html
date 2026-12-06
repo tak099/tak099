@@ -1,0 +1,53 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#222;font-family:"Inter Display",Inter,sans-serif}
+.p{width:800px;height:800px;position:relative;overflow:hidden}.b{width:2560px;height:1440px;position:relative;overflow:hidden}
+svg{position:absolute;inset:0}
+</style></head><body>
+<!-- Lamp mark, drawn in a 200x200 box centred on 0,0 -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC98B" stop-opacity=".95"/><stop offset="1" stop-color="#FFC98B" stop-opacity="0"/></linearGradient>
+<linearGradient id="beamBig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC98B" stop-opacity=".16"/><stop offset="1" stop-color="#FFC98B" stop-opacity="0"/></linearGradient>
+<radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#13294A"/><stop offset="1" stop-color="#08152A"/></radialGradient>
+<g id="lamp">
+ <path d="M-12 -58 L12 -58 L44 18 L-44 18Z" fill="url(#beam)" transform="translate(0 0)"/>
+ <path d="M-46 -62 Q0 -112 46 -62 Z" fill="#F5F1EA"/>
+ <rect x="-50" y="-66" width="100" height="10" rx="5" fill="#F5F1EA"/>
+ <path d="M0 -100 V-118" stroke="#F5F1EA" stroke-width="12" stroke-linecap="round"/>
+ <path d="M0 22 L0 0" stroke="none"/>
+ <path d="M10 -2 L5 18 L-5 18 L-10 -2 L0 -10Z" fill="none"/>
+ <path d="M0 -4 L6 12 L22 18 L6 24 L0 40 L-6 24 L-22 18 L-6 12Z" fill="#FF6B8B" transform="translate(0 -14) scale(.9)"/>
+ <rect x="-74" y="58" width="148" height="14" rx="7" fill="#F5F1EA"/>
+</g>
+<g id="fd">
+ <path d="M-70 -80 H-30 V80 H-70Z" fill="#F5F1EA"/>
+ <path d="M-30 -80 H10 A80 80 0 0 1 10 80 H-30 V44 H8 A44 44 0 0 0 8 -44 H-30Z" fill="#F5F1EA"/>
+ <rect x="-70" y="-80" width="70" height="0" fill="none"/>
+ <rect x="-30" y="-14" width="34" height="30" rx="4" fill="#FF6B8B"/>
+</g>
+</defs></svg>
+
+<!-- ===== Concept 1: THE LAMP ===== -->
+<div id="p1" class="p"><svg viewBox="0 0 800 800"><rect width="800" height="800" fill="url(#vig)"/>
+<path d="M400 0 V160" stroke="#F5F1EA" stroke-width="22"/>
+<path d="M310 300 L490 300 L700 800 L100 800Z" fill="url(#beamBig)"/>
+<use href="#lamp" transform="translate(400 470) scale(3.05)"/></svg></div>
+<div id="b1" class="b"><svg viewBox="0 0 2560 1440"><rect width="2560" height="1440" fill="url(#vig)"/>
+<path d="M700 0 V545" stroke="#F5F1EA" stroke-width="8" opacity=".9"/>
+<path d="M629 628 L771 628 L1180 1440 L220 1440Z" fill="url(#beamBig)"/>
+<use href="#lamp" transform="translate(700 720) scale(1.55)"/>
+<text x="900" y="705" font-size="118" font-weight="800" fill="#F5F1EA" letter-spacing="-3">The Free AI Desk</text>
+<rect x="904" y="752" width="90" height="6" rx="3" fill="#FF6B8B"/>
+<text x="1012" y="772" font-size="46" font-weight="500" fill="#AFC0D6" font-family="Inter">AI, made clear for everyone.</text>
+</svg></div>
+
+<!-- ===== Concept 2: THE MONOGRAM (FD + desk) ===== -->
+<div id="p2" class="p"><svg viewBox="0 0 800 800"><rect width="800" height="800" fill="#F5F1EA"/>
+<g transform="translate(400 400) scale(2.3)"><path d="M-70 -80 H-30 V80 H-70Z" fill="#0E2240"/><path d="M-30 -80 H10 A80 80 0 0 1 10 80 H-30 V44 H8 A44 44 0 0 0 8 -44 H-30Z" fill="#0E2240"/><rect x="-30" y="-14" width="34" height="30" rx="4" fill="#FF6B8B"/></g></svg></div>
+<div id="b2" class="b"><svg viewBox="0 0 2560 1440"><rect width="2560" height="1440" fill="#F5F1EA"/>
+<g transform="translate(2350 720) scale(9)" opacity=".05"><path d="M-70 -80 H-30 V80 H-70Z" fill="#0E2240"/><path d="M-30 -80 H10 A80 80 0 0 1 10 80 H-30 V44 H8 A44 44 0 0 0 8 -44 H-30Z" fill="#0E2240"/></g>
+<g transform="translate(700 720) scale(1.25)"><path d="M-70 -80 H-30 V80 H-70Z" fill="#0E2240"/><path d="M-30 -80 H10 A80 80 0 0 1 10 80 H-30 V44 H8 A44 44 0 0 0 8 -44 H-30Z" fill="#0E2240"/><rect x="-30" y="-14" width="34" height="30" rx="4" fill="#FF6B8B"/></g>
+<text x="880" y="705" font-size="118" font-weight="800" fill="#0E2240" letter-spacing="-3">The Free AI Desk</text>
+<rect x="884" y="752" width="90" height="6" rx="3" fill="#FF6B8B"/>
+<text x="992" y="772" font-size="46" font-weight="500" fill="#4A5B73" font-family="Inter">AI, made clear for everyone.</text>
+</svg></div>
+</body></html>
