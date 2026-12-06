@@ -1,0 +1,48 @@
+# The AI Shortcut: Shorts builder
+
+Builds finished YouTube Shorts (1080 x 1920, 30 fps) for $0: kinetic infographic animation, AI voiceover and original music in one MP4.
+
+## How it works
+
+1. **Animation:** each Short is one `scene.html` file. Every frame is drawn from a timeline, then Playwright captures each frame and ffmpeg encodes the video.
+2. **Voice:** the Kokoro open-source voice model (Apache 2.0, commercial use allowed) reads each caption line on its exact cue. The default voice is `af_heart`.
+3. **Music:** an original track composed in code, with no samples and no licences needed. The music drops lower whenever the voice speaks.
+
+## First-time setup
+
+```bash
+./setup.sh
+```
+
+## Build a Short
+
+```bash
+./build.sh short1 dark lofi
+./build.sh short2 dark electro
+```
+
+| Option | Choices |
+| --- | --- |
+| Theme | `dark` (channel default), `light`, `pop` |
+| Mood | `lofi`, `electro`, `piano`, `marimba` |
+| Voice | `af_heart` (channel voice), `am_michael`, `am_puck`, `am_fenrir` |
+
+Videos land in `output/`.
+
+## Make a new Short
+
+1. Copy `videos/short2` to `videos/short3`.
+2. Edit the `phrases` list: each line is `[start, end, "caption text"]`. Use `*word` for bold and `^word` for the pink highlight.
+3. Edit the `CH` and `CHL` lists for the chapter pills.
+4. Replace the scene functions with new drawings. Use new layouts each time, because YouTube refuses ads on near-identical template videos.
+5. Run `./build.sh short3 dark lofi`.
+
+## Folder map
+
+```
+shorts/
+  build.sh, setup.sh
+  engine/   render.js, voice.py, music.py, models/ (downloaded by setup.sh, not committed)
+  videos/   short1/, short2/ with scene.html and voice-script.txt
+  output/   finished MP4s
+```

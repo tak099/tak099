@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:var(--BG);overflow:hidden;font-family:Inter,"Inter Display",sans-serif}
+#s{position:absolute;inset:0;width:1080px;height:1920px}
+#cap{position:absolute;left:80px;right:80px;top:230px;text-align:center;font-size:66px;line-height:1.14;color:var(--INK);font-weight:400;letter-spacing:-.01em}
+#cap span{display:inline-block;margin:0 .13em}
+#cap b{font-weight:800}
+#cap i{font-style:normal;font-weight:800;color:var(--PINK)}
+#pills{position:absolute;top:120px;left:0;right:0;display:flex;justify-content:center;gap:14px}
+#pills div{font:700 26px Inter;padding:10px 22px;border-radius:30px;background:var(--PILL);color:var(--PILLT);letter-spacing:.04em}
+#pills div.on{background:var(--INK);color:var(--BG)}
+#pills div.done{background:var(--DONE);color:var(--PINK)}
+</style></head>
+<body>
+<svg id="s" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="pills"></div>
+<div id="cap"></div>
+<script>
+{
+const TH={light:{BG:'#ffffff',INK:'#0a2540',PINK:'#ff3d7f',BLUE:'#2b6bff',SOFT:'#e8eefc',GREY:'#c9d3e3',GOLD:'#ffc53d',W:'#ffffff',SCR:'#13355d',PILL:'#eef2f8',PILLT:'#9aa8bd',DONE:'#ffd6e3'},
+dark:{BG:'#0a2540',INK:'#f4f7ff',PINK:'#ff5c8a',BLUE:'#8fd3ff',SOFT:'#163a66',GREY:'#3d5a80',GOLD:'#ffc53d',W:'#0a2540',SCR:'#d9e4f5',PILL:'#163a66',PILLT:'#7f9cc0',DONE:'#5a2340'},
+pop:{BG:'#ffd23f',INK:'#111111',PINK:'#ff006e',BLUE:'#3a86ff',SOFT:'#ffffff',GREY:'#e3b100',GOLD:'#fb8500',W:'#ffffff',SCR:'#2a2a2a',PILL:'#ffe68a',PILLT:'#9c7a00',DONE:'#ffc2dc'}};
+const T=TH[(location.hash||'#light').slice(1)]||TH.light;
+const {INK,PINK,BLUE,SOFT,GREY,GOLD,W,SCR}=T;
+const R=document.documentElement.style;for(const k in T)R.setProperty('--'+k,T[k]);
+const C=x=>x<0?0:x>1?1:x, P=(t,a,d)=>C((t-a)/d), eo=x=>1-Math.pow(1-x,3);
+const eb=x=>{const c=1.70158;return x<=0?0:1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const g=(x,y,s,body,o=1,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" opacity="${o}">${body}</g>`;
+
+const phrases=[[0,2.4,"Stop *paying for these ^three ^apps."],[2.4,5.2,"These ^free ^AI ^tools do the *same *job."],
+[5.2,7.0,"*One: ^Google ^NotebookLM."],[7.0,9.4,"Drop in your *PDFs and *notes,"],[9.4,10.8,"then *ask *questions"],
+[10.8,13.2,"or get a ^study ^guide in seconds."],[13.2,15.2,"^Free with a Google account."],
+[15.2,16.8,"*Two: ^Clipchamp."],[16.8,18.2,"*Edit your videos,"],[18.2,19.6,"add ^auto ^captions,"],
+[19.6,21.4,"and export in *1080p"],[21.4,23.4,"with *no *watermark. ^Free."],
+[23.4,25.6,"*Three: ^Adobe ^Podcast ^Enhance."],[25.6,27.4,"Upload a *noisy recording,"],[27.4,28.4,"*click *once,"],
+[28.4,30.6,"and it sounds like a ^studio."],[30.6,32.4,"^Free in your browser."],
+[32.4,34.6,"Three apps. ^Zero ^dollars."],[34.6,37.0,"*Save this so you stop overpaying,"],[37.0,41.0,"and follow ^The ^AI ^Shortcut."]];
+
+/* icons, drawn around 0,0 */
+const iNote=()=>`<rect x="-42" y="-52" width="84" height="104" rx="10" fill="${W}" stroke="${INK}" stroke-width="6"/>`+[-28,-8,12,32].map(y=>`<circle cx="-42" cy="${y}" r="7" fill="${PINK}"/>`).join('')+[-20,0,20].map(y=>`<line x1="-22" y1="${y}" x2="26" y2="${y}" stroke="${GREY}" stroke-width="6" stroke-linecap="round"/>`).join('');
+const iFilm=()=>`<rect x="-52" y="-40" width="104" height="80" rx="10" fill="${INK}"/>`+[-36,-14,8,30].map(x=>`<rect x="${x}" y="-34" width="10" height="8" rx="2" fill="${W}"/><rect x="${x}" y="26" width="10" height="8" rx="2" fill="${W}"/>`).join('')+`<path d="M-10 -15 L18 0 L-10 15Z" fill="${PINK}"/>`;
+const iMic=()=>`<rect x="-19" y="-54" width="38" height="66" rx="19" fill="${INK}"/><path d="M-34 -6 a34 34 0 0 0 68 0" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><line x1="0" y1="28" x2="0" y2="50" stroke="${INK}" stroke-width="7"/><line x1="-22" y1="52" x2="22" y2="52" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><line x1="-8" y1="-36" x2="8" y2="-36" stroke="${PINK}" stroke-width="5" stroke-linecap="round"/>`;
+const iDoc=()=>`<path d="M-36 -46 H12 L36 -22 V46 H-36Z" fill="${W}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M12 -46 V-22 H36" fill="none" stroke="${INK}" stroke-width="6"/><text x="0" y="22" text-anchor="middle" font-size="24" font-weight="900" fill="${PINK}">PDF</text>`;
+const iQ=()=>`<path d="M-44 -34 H44 a16 16 0 0 1 16 16 V18 a16 16 0 0 1 -16 16 H-10 L-30 54 L-26 34 H-44 a16 16 0 0 1 -16 -16 V-18 a16 16 0 0 1 16 -16Z" fill="${BLUE}"/><text x="0" y="20" text-anchor="middle" font-size="54" font-weight="900" fill="${W}">?</text>`;
+const iBolt=c=>`<circle r="46" fill="${c}"/><path d="M8 -32 L-18 6 H2 L-8 32 L20 -8 H0Z" fill="${W}"/>`;
+const stamp=(x,y,k,txt='FREE',w=330)=>k<=0?'':g(x,y,1.9-0.9*eb(k),`<rect x="${-w/2}" y="-62" width="${w}" height="124" rx="18" fill="${W}" stroke="${PINK}" stroke-width="12"/><text y="30" text-anchor="middle" font-size="88" font-weight="900" fill="${PINK}" letter-spacing="4">${txt}</text>`,C(k*3),-9);
+const pill=(x,y,k,txt,bg=INK,fg=W)=>{if(k<=0)return'';const w=txt.length*19+70;return g(x,y,eb(k),`<rect x="${-w/2}" y="-36" width="${w}" height="72" rx="36" fill="${bg}"/><text y="12" text-anchor="middle" font-size="34" font-weight="700" fill="${fg}">${txt}</text>`)};
+const spark=(x,y,k,c=GOLD)=>{if(k<=0||k>=1)return'';const s=Math.sin(k*Math.PI);return g(x,y,s*1.2,`<path d="M0 -30 L7 -7 L30 0 L7 7 L0 30 L-7 7 L-30 0 L-7 -7Z" fill="${c}"/>`,s)};
+const wave=(x0,x1,y,amp,mess,ph,col,clip=1)=>{let o='';const n=Math.floor((x1-x0)/16);for(let i=0;i<n*clip;i++){const env=Math.sin(Math.PI*i/n);const h=mess?amp*(0.25+0.75*rnd(i+Math.floor(ph*12)*7)):amp*env*(0.55+0.45*Math.abs(Math.sin(i*0.55+ph*5)));o+=`<rect x="${x0+i*16}" y="${y-h}" width="9" height="${2*h}" rx="4.5" fill="${col}"/>`}return o};
+const floor=y=>`<line x1="60" y1="${y}" x2="1020" y2="${y}" stroke="${GREY}" stroke-width="5" stroke-linecap="round"/>`;
+
+/* scene A: hook, 0 to 5.2 */
+function sA(t){let o=floor(1190);
+ const cards=[[250,iNote,'Notes'],[540,iFilm,'Video'],[830,iMic,'Audio']];
+ cards.forEach(([x,ic,lab],i)=>{const k=eb(P(t,0.05+i*0.15,0.45));
+  let tag;const xk=P(t,0.7+i*0.5,0.3),zk=P(t,2.6+i*0.25,0.35);
+  if(zk>0)tag=g(70,-150,eb(zk),`<rect x="-62" y="-30" width="124" height="60" rx="30" fill="${INK}"/><text y="13" text-anchor="middle" font-size="36" font-weight="900" fill="${W}">$0</text>`);
+  else tag=g(70,-150,1,`<rect x="-78" y="-30" width="156" height="60" rx="30" fill="${PINK}"/><text y="12" text-anchor="middle" font-size="32" font-weight="800" fill="${W}">$ / mo</text>`)+(xk>0?g(70,-150,1.8-0.8*eb(xk),`<path d="M-34 -34 L34 34 M34 -34 L-34 34" stroke="${INK}" stroke-width="16" stroke-linecap="round"/>`,C(xk*3)):'');
+  o+=g(x,820,k,`<rect x="-120" y="-150" width="240" height="300" rx="28" fill="${SOFT}" stroke="${INK}" stroke-width="6"/>${g(0,-20,1.25,ic())}<text y="110" text-anchor="middle" font-size="38" font-weight="700" fill="${INK}">${lab} app</text>${tag}`);
+ });
+ /* wallet */
+ const wk=eb(P(t,0.4,0.5));
+ o+=g(540,1300,wk,`<rect x="-150" y="-80" width="300" height="170" rx="26" fill="${INK}"/><rect x="40" y="-30" width="130" height="70" rx="20" fill="${PINK}"/><circle cx="90" cy="5" r="12" fill="${W}"/>`);
+ for(let i=0;i<6;i++){const out=P(t,0.6+i*0.25,0.9),back=P(t,3.2+i*0.12,0.7);if(out>0&&back<1){const tx=[250,540,830][i%3];const k=back>0?1-eo(back):eo(out);const x=540+(tx-540)*k,y=1260-(1260-1000)*k-Math.sin(k*Math.PI)*160;o+=`<circle cx="${x}" cy="${y}" r="24" fill="${GOLD}" stroke="${INK}" stroke-width="5"/>`}}
+ o+=spark(380,1220,P(t,3.9,0.8))+spark(720,1200,P(t,4.1,0.8))+spark(560,1120,P(t,4.3,0.8),PINK);
+ return o}
+
+/* scene B: NotebookLM, 5.2 to 15.2 */
+function sB(t){const u=t-5.2;let o=floor(1190);
+ const shake=(u>1.8&&u<5.6)?Math.sin(u*40)*3:0;
+ o+=`<path d="M290 640 H790 L640 820 H440Z" fill="${SOFT}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`;
+ o+=g(540+shake,960,1,`<rect x="-200" y="-140" width="400" height="290" rx="30" fill="${INK}"/><rect x="-150" y="-95" width="300" height="140" rx="16" fill="${SCR}"/><text y="-10" text-anchor="middle" font-size="44" font-weight="800" fill="${W}">NotebookLM</text>${g(0,95,0.7,`<path d="M0 -30 L7 -7 L30 0 L7 7 L0 30 L-7 7 L-30 0 L-7 -7Z" fill="${GOLD}"/>`,0.6+0.4*Math.abs(Math.sin(u*3)))}<rect x="-170" y="150" width="40" height="40" fill="${INK}"/><rect x="130" y="150" width="40" height="40" fill="${INK}"/>`);
+ for(let i=0;i<5;i++){const k=P(u,1.8+i*0.45,0.8);if(k>0&&k<1){const x=380+i*80,y=470+eo(k)*330;o+=g(x+(540-x)*eo(k)*0.8,y,1-0.4*k,iDoc(),k>0.85?(1-k)/0.15:1,(i%2?1:-1)*(20-20*k))}}
+ [[180,760],[140,930],[200,1090]].forEach(([x,y],i)=>{const k=P(u,4.2+i*0.3,0.45);if(k>0)o+=g(x,y,eb(k)*0.95,iQ())});
+ const gk=P(u,5.6,0.6);
+ if(gk>0){o+=g(1000-eo(gk)*110,950,0.95,`<rect x="-100" y="-150" width="200" height="300" rx="18" fill="${W}" stroke="${INK}" stroke-width="6"/><rect x="-100" y="-150" width="200" height="60" rx="18" fill="${BLUE}"/><rect x="-100" y="-110" width="200" height="20" fill="${BLUE}"/><text y="-108" text-anchor="middle" font-size="26" font-weight="800" fill="${W}">Study guide</text>`+[0,1,2,3].map(j=>{const ck=P(u,6.2+j*0.35,0.3);return `<circle cx="-62" cy="${-45+j*55}" r="14" fill="${ck>0?PINK:GREY}"/>${ck>0?`<path d="M-69 ${-45+j*55} l5 6 l10 -12" stroke="${W}" stroke-width="4" fill="none"/>`:''}<line x1="-36" y1="${-45+j*55}" x2="70" y2="${-45+j*55}" stroke="${GREY}" stroke-width="10" stroke-linecap="round"/>`}).join(''),C(gk*2))}
+ o+=stamp(540,1320,P(u,8.0,0.45))+pill(540,1440,P(u,8.4,0.4),'Google account');
+ return o}
+
+/* scene C: Clipchamp, 15.2 to 23.4 */
+function sC(t){const u=t-15.2;let o=floor(1190);
+ const off=(u*140)%240;
+ o+=`<rect x="0" y="780" width="1080" height="250" fill="${INK}"/>`;
+ for(let i=-1;i<7;i++){const x=i*240-off;o+=`<rect x="${x+20}" y="820" width="200" height="170" rx="12" fill="${SOFT}"/><circle cx="${x+160}" cy="860" r="18" fill="${GOLD}"/><path d="M${x+20} 990 L${x+90} 900 L${x+140} 950 L${x+170} 920 L${x+220} 990Z" fill="${BLUE}"/>`;for(let j=0;j<5;j++)o+=`<rect x="${x+12+j*48}" y="790" width="22" height="16" rx="3" fill="${W}"/><rect x="${x+12+j*48}" y="1004" width="22" height="16" rx="3" fill="${W}"/>`}
+ const sk=P(u,1.4,0.5);
+ if(sk>0){const px=300+eo(P(u,1.5,1.4))*420,tr=eo(P(u,2.2,0.5));o+=g(0,0,1,`<rect x="${px-150*tr}" y="770" width="${300*tr}" height="270" fill="${PINK}" opacity=".22"/><rect x="${px-150*tr-10}" y="770" width="14" height="270" rx="6" fill="${GOLD}" opacity="${tr}"/><rect x="${px+150*tr-4}" y="770" width="14" height="270" rx="6" fill="${GOLD}" opacity="${tr}"/><line x1="${px}" y1="740" x2="${px}" y2="1060" stroke="${PINK}" stroke-width="10"/><path d="M${px-28} 700 H${px+28} V730 L${px} 756 L${px-28} 730Z" fill="${PINK}"/>`,C(sk*3))}
+ const ck=P(u,3.0,0.4);
+ if(ck>0){const txt='Welcome back, here is tip one';const n=Math.floor(C((u-3.2)/1.0)*txt.length);o+=g(540,1100,eb(ck),`<rect x="-380" y="-42" width="760" height="84" rx="20" fill="${W}" stroke="${INK}" stroke-width="5"/><rect x="-366" y="-28" width="76" height="56" rx="10" fill="${INK}"/><text x="-328" y="12" text-anchor="middle" font-size="30" font-weight="900" fill="${W}">CC</text><text x="-270" y="13" font-size="34" font-weight="600" fill="${INK}">${txt.slice(0,n)}</text>`)}
+ const hk=P(u,4.4,0.4);
+ if(hk>0)o+=g(880,700,eb(hk),`<rect x="-110" y="-46" width="220" height="92" rx="20" fill="${PINK}"/><text y="18" text-anchor="middle" font-size="52" font-weight="900" fill="${W}">1080p</text>`,1,-6)+spark(990,640,P(u,4.6,0.8));
+ const wm=P(u,6.2,0.3),st=P(u,6.6,0.3),wf=P(u,7.1,0.4);
+ if(wm>0&&wf<1){o+=g(540,905,1,`<text text-anchor="middle" y="20" font-size="68" font-weight="900" fill="${W}" opacity=".85" transform="rotate(-12)">WATERMARK</text>`+(st>0?`<line x1="-260" y1="0" x2="${-260+520*eo(st)}" y2="0" stroke="${PINK}" stroke-width="18" stroke-linecap="round" transform="rotate(-12)"/>`:''),wm*(1-wf))}
+ o+=stamp(540,1330,P(u,6.9,0.45));
+ return o}
+
+/* scene D: Adobe Podcast Enhance, 23.4 to 32.4 */
+function sD(t){const u=t-23.4;let o=floor(1190);
+ o+=g(140,900,eb(P(u,0.1,0.5))*1.5,iMic());
+ o+=g(540,900,eb(P(u,0.4,0.5)),`<rect x="-120" y="-120" width="240" height="240" rx="30" fill="${INK}"/><path d="M0 -50 L12 -12 L50 0 L12 12 L0 50 L-12 12 L-50 0 L-12 -12Z" fill="${GOLD}" transform="rotate(${u*40})"/><text y="95" text-anchor="middle" font-size="30" font-weight="800" fill="${W}">Enhance</text>`);
+ const mk=P(u,2.2,1.2);
+ if(mk>0){o+=wave(225,410,900,70,1,u,PINK,mk);for(let i=0;i<8;i++){const x=230+rnd(i+3)*170,y=790+rnd(i+9)*220;o+=`<circle cx="${x}" cy="${y+Math.sin(u*6+i)*8}" r="7" fill="${PINK}" opacity="${0.5*mk}"/>`}}
+ const bk=P(u,4.0,0.35);
+ if(bk>0){const pr=u>4.4&&u<4.7;o+=g(540,1110,eb(bk)*(pr?0.92:1),`<rect x="-150" y="-44" width="300" height="88" rx="44" fill="${PINK}"/><text y="14" text-anchor="middle" font-size="38" font-weight="800" fill="${W}">Enhance</text>`);
+  const ck=P(u,3.9,0.5),rp=P(u,4.4,0.5);o+=g(620+(1-eo(ck))*240,1150+(1-eo(ck))*200,1,`<path d="M0 0 L0 70 L18 54 L32 84 L44 78 L30 50 L54 48Z" fill="${W}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`);
+  if(rp>0&&rp<1)o+=`<circle cx="610" cy="1140" r="${20+rp*70}" fill="none" stroke="${PINK}" stroke-width="6" opacity="${1-rp}"/>`}
+ const cl=P(u,5.0,1.2);
+ if(cl>0){o+=wave(670,940,900,80,0,u,BLUE,cl);o+=g(990,900,eb(P(u,5.8,0.4)),`<path d="M-30 -26 H-10 L14 -48 V48 L-10 26 H-30Z" fill="${INK}"/><path d="M28 -24 a34 34 0 0 1 0 48" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/>`)}
+ o+=spark(820,780,P(u,5.6,0.8))+spark(930,1010,P(u,6.0,0.8),PINK);
+ o+=stamp(540,1330,P(u,7.2,0.45))+pill(540,1450,P(u,7.6,0.4),'Runs in your browser');
+ return o}
+
+/* scene E: total, 32.4 to 34.6 */
+function sE(t){const u=t-32.4;let o=floor(1190);
+ [[250,iNote],[540,iFilm],[830,iMic]].forEach(([x,ic],i)=>{const k=eb(P(u,i*0.15,0.4));o+=g(x,760,k,`<circle r="105" fill="${SOFT}" stroke="${INK}" stroke-width="6"/>${g(0,0,1.1,ic())}`)+g(x,920,eb(P(u,0.3+i*0.15,0.4)),`<text y="20" text-anchor="middle" font-size="60" font-weight="900" fill="${INK}">$0</text>`)});
+ const tk=P(u,1.0,0.5);
+ o+=g(540,1110,eb(tk),`<text y="45" text-anchor="middle" font-size="150" font-weight="900" fill="${PINK}" letter-spacing="-4">$0/mo</text>`);
+ o+=spark(250,1050,P(u,1.2,0.8))+spark(840,1060,P(u,1.35,0.8),BLUE)+spark(560,1220,P(u,1.5,0.8));
+ return o}
+
+/* scene F: call to action, 34.6 to 41 */
+function sF(t){const u=t-34.6;let o='';
+ const dk=P(u,0,0.7),y=380+eb(dk)*480;
+ o+=g(540,u<2.6?y:860-(eo(P(u,2.6,0.4))*90),u<2.6?1:1-0.35*eo(P(u,2.6,0.4)),`<path d="M-90 -130 H90 V130 L0 70 L-90 130Z" fill="${PINK}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M-40 -40 l25 28 l55 -60" stroke="${W}" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+ o+=spark(380,780,P(u,0.6,0.8))+spark(700,740,P(u,0.8,0.8),BLUE);
+ const fk=P(u,2.5,0.45),tap=P(u,3.6,0.3),on=u>3.8;
+ if(fk>0){o+=g(540,1150,eb(fk)*(u>3.6&&u<3.85?0.94:1),`<rect x="-380" y="-80" width="760" height="160" rx="80" fill="${on?PINK:INK}"/>${g(-300,0,1,iBolt(on?INK:PINK))}<text x="-230" y="-8" font-size="46" font-weight="800" fill="${W}">The AI Shortcut</text><text x="-230" y="42" font-size="32" font-weight="600" fill="${W}" opacity=".85">${on?'Following':'Free AI tool tips, 3x a week'}</text>`);
+  const ck=P(u,3.0,0.6);o+=g(700+(1-eo(ck))*200,1170+(1-eo(ck))*250,1,`<path d="M0 0 L0 70 L18 54 L32 84 L44 78 L30 50 L54 48Z" fill="${W}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`,ck>0?1:0);
+  if(tap>0&&tap<1)o+=`<circle cx="700" cy="1170" r="${20+tap*90}" fill="none" stroke="${PINK}" stroke-width="7" opacity="${1-tap}"/>`}
+ return o}
+
+const scenes=[[0,5.2,sA],[5.2,15.2,sB],[15.2,23.4,sC],[23.4,32.4,sD],[32.4,34.6,sE],[34.6,41,sF]];
+const S=document.getElementById('s'),CAP=document.getElementById('cap'),PL=document.getElementById('pills');
+const fmtWord=w=>w[0]==='*'?`<b>${w.slice(1)}</b>`:w[0]==='^'?`<i>${w.slice(1)}</i>`:w;
+window.render=t=>{
+ let body='';
+ for(const [a,b,f] of scenes){if(t>=a-0.001&&t<b){const out=P(t,b-0.25,0.25),inn=P(t,a,0.22);const sc=(0.94+0.06*eo(inn))*(1+0.1*out);const bl=(1-inn)*6+out*10;body=`<g transform="translate(540 960) scale(${sc}) translate(-540 -960)" opacity="${a===0?1:C(inn*1.5)*(1-out*0.6)}" style="filter:blur(${bl.toFixed(2)}px)">${f(t)}</g>`}}
+ body+=`<g opacity=".55">${g(470,1560,0.36,iBolt(INK))}<text x="496" y="1570" font-size="28" font-weight="700" fill="${INK}">@TheAIShortcut</text></g>`;
+ S.innerHTML=body;
+ const ph=phrases.find(p=>t>=p[0]&&t<p[1])||phrases[phrases.length-1];
+ const ws=ph[2].split(' '),dur=(ph[1]-ph[0])*0.6;
+ CAP.innerHTML=ws.map((w,i)=>{const k=P(t,ph[0]+i*dur/ws.length,0.16);return `<span style="opacity:${k};transform:translateY(${(1-eo(k))*18}px)">${fmtWord(w)}</span>`}).join('');
+ const chap=t<5.2||t>=32.4?-1:t<15.2?0:t<23.4?1:2;
+ PL.style.opacity=chap<0?0:1;
+ PL.innerHTML=['01 · NOTES','02 · VIDEO','03 · AUDIO'].map((x,i)=>`<div class="${i===chap?'on':i<chap?'done':''}">${x}</div>`).join('');
+};
+window.DURATION=phrases[phrases.length-1][1];
+window.render(0);
+}
+</script>
+</body></html>
