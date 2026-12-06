@@ -1,127 +1,127 @@
 {
- "pillars": {
-  "Free tools": {
-   "mood": "hiphop",
-   "goal_share": 0.35
+  "pillars": {
+    "Free tools": {
+      "mood": "hiphop",
+      "goal_share": 0.35
+    },
+    "Versus": {
+      "mood": "synthpop",
+      "goal_share": 0.15
+    },
+    "Prompt tips": {
+      "mood": "lofi",
+      "goal_share": 0.25
+    },
+    "Work smarter": {
+      "mood": "guitar",
+      "goal_share": 0.15
+    },
+    "AI news": {
+      "mood": "electro",
+      "goal_share": 0.1
+    }
   },
-  "Versus": {
-   "mood": "synthpop",
-   "goal_share": 0.15
+  "shorts": [
+    {
+      "id": "short1",
+      "date": "2026-11-30",
+      "pillar": "Free tools",
+      "topic": "3 free AI tools that replace paid apps (NotebookLM, Clipchamp, Adobe Podcast Enhance)",
+      "hook_type": "money",
+      "status": "ready",
+      "url": "",
+      "views_3d": null,
+      "normal_views": null
+    },
+    {
+      "id": "short2",
+      "date": "2026-12-02",
+      "pillar": "Versus",
+      "topic": "ChatGPT vs Claude vs Gemini: a 30-second test to pick your best AI",
+      "hook_type": "question",
+      "status": "ready",
+      "url": "",
+      "views_3d": null,
+      "normal_views": null
+    },
+    {
+      "id": "short3",
+      "date": "2026-12-06",
+      "pillar": "Prompt tips",
+      "topic": "The 4-part prompt formula: persona, task, context, format",
+      "hook_type": "mistake",
+      "status": "approved",
+      "url": "",
+      "views_3d": null,
+      "normal_views": null
+    },
+    {
+      "id": "short4",
+      "date": "2026-12-06",
+      "pillar": "Work smarter",
+      "style": "graph",
+      "topic": "Turn a messy meeting into an action plan with one prompt",
+      "hook_type": "mistake",
+      "status": "approved",
+      "url": "",
+      "views_3d": null,
+      "normal_views": null
+    },
+    {
+      "id": "short5",
+      "date": "2026-12-06",
+      "pillar": "Free tools",
+      "style": "infographic",
+      "topic": "4 free AI tools to make faceless videos: Kokoro, Canva, Clipchamp captions, YouTube Audio Library",
+      "hook_type": "list",
+      "status": "approved",
+      "url": "",
+      "views_3d": null,
+      "normal_views": null,
+      "research": "The Hack Guy 200x"
+    }
+  ],
+  "ideas": [
+    {
+      "pillar": "Work smarter",
+      "topic": "Clip a 1-hour video into Shorts for free with AI (evergreen, no GTA money claims)",
+      "evidence": "AI clipping cluster, 9 of 60 Shorts"
+    },
+    {
+      "pillar": "Prompt tips",
+      "topic": "One-line Claude prompts that make animations and maps",
+      "evidence": "AI by Moiz 81x, NoCodeHack 21x"
+    },
+    {
+      "pillar": "Free tools",
+      "topic": "Free AI voice generators that sound human",
+      "evidence": "Havi Decode 5.2x, we use Kokoro ourselves"
+    },
+    {
+      "pillar": "AI news",
+      "topic": "This week's free AI release in 30 seconds (fact-check, post same week)",
+      "evidence": "Bob Curtis 18x, Maverick Maltin 3.8x"
+    },
+    {
+      "pillar": "Free tools",
+      "topic": "Free AI tools that remove backgrounds from photos and video"
+    },
+    {
+      "pillar": "Prompt tips",
+      "topic": "One line that makes AI ask you questions before answering"
+    },
+    {
+      "pillar": "Work smarter",
+      "topic": "Write a hard email with AI without sounding like a robot"
+    }
+  ],
+  "plan": {
+    "income": "Shorts + long-form (decided 2026-12-06)",
+    "reason": "YPP entry for new channels from 2027-02-01: 1,000 subs plus 8,000 watch hours in 365 days, or 20M Shorts views in 90 days",
+    "long_form": "one 5 to 8 minute video a week, format to be designed after competitor research"
   },
-  "Prompt tips": {
-   "mood": "lofi",
-   "goal_share": 0.25
-  },
-  "Work smarter": {
-   "mood": "guitar",
-   "goal_share": 0.15
-  },
-  "AI news": {
-   "mood": "electro",
-   "goal_share": 0.1
+  "styles": {
+    "infographic": "videos/short2/scene.html (kinetic infographic, navy)",
+    "graph": "videos/short4/scene.html (workflow canvas with nodes, pill captions). Best for step-by-step workflows."
   }
- },
- "shorts": [
-  {
-   "id": "short1",
-   "date": "2026-11-30",
-   "pillar": "Free tools",
-   "topic": "3 free AI tools that replace paid apps (NotebookLM, Clipchamp, Adobe Podcast Enhance)",
-   "hook_type": "money",
-   "status": "ready",
-   "url": "",
-   "views_3d": null,
-   "normal_views": null
-  },
-  {
-   "id": "short2",
-   "date": "2026-12-02",
-   "pillar": "Versus",
-   "topic": "ChatGPT vs Claude vs Gemini: a 30-second test to pick your best AI",
-   "hook_type": "question",
-   "status": "ready",
-   "url": "",
-   "views_3d": null,
-   "normal_views": null
-  },
-  {
-   "id": "short3",
-   "date": "2026-12-06",
-   "pillar": "Prompt tips",
-   "topic": "The 4-part prompt formula: persona, task, context, format",
-   "hook_type": "mistake",
-   "status": "approved",
-   "url": "",
-   "views_3d": null,
-   "normal_views": null
-  },
-  {
-   "id": "short4",
-   "date": "2026-12-06",
-   "pillar": "Work smarter",
-   "style": "graph",
-   "topic": "Turn a messy meeting into an action plan with one prompt",
-   "hook_type": "mistake",
-   "status": "approved",
-   "url": "",
-   "views_3d": null,
-   "normal_views": null
-  },
-  {
-   "id": "short5",
-   "date": "2026-12-06",
-   "pillar": "Free tools",
-   "style": "infographic",
-   "topic": "4 free AI tools to make faceless videos: Kokoro, Canva, Clipchamp captions, YouTube Audio Library",
-   "hook_type": "list",
-   "status": "review",
-   "url": "",
-   "views_3d": null,
-   "normal_views": null,
-   "research": "The Hack Guy 200x"
-  }
- ],
- "ideas": [
-  {
-   "pillar": "Work smarter",
-   "topic": "Clip a 1-hour video into Shorts for free with AI (evergreen, no GTA money claims)",
-   "evidence": "AI clipping cluster, 9 of 60 Shorts"
-  },
-  {
-   "pillar": "Prompt tips",
-   "topic": "One-line Claude prompts that make animations and maps",
-   "evidence": "AI by Moiz 81x, NoCodeHack 21x"
-  },
-  {
-   "pillar": "Free tools",
-   "topic": "Free AI voice generators that sound human",
-   "evidence": "Havi Decode 5.2x, we use Kokoro ourselves"
-  },
-  {
-   "pillar": "AI news",
-   "topic": "This week's free AI release in 30 seconds (fact-check, post same week)",
-   "evidence": "Bob Curtis 18x, Maverick Maltin 3.8x"
-  },
-  {
-   "pillar": "Free tools",
-   "topic": "Free AI tools that remove backgrounds from photos and video"
-  },
-  {
-   "pillar": "Prompt tips",
-   "topic": "One line that makes AI ask you questions before answering"
-  },
-  {
-   "pillar": "Work smarter",
-   "topic": "Write a hard email with AI without sounding like a robot"
-  }
- ],
- "plan": {
-  "income": "Shorts + long-form (decided 2026-12-06)",
-  "reason": "YPP entry for new channels from 2027-02-01: 1,000 subs plus 8,000 watch hours in 365 days, or 20M Shorts views in 90 days",
-  "long_form": "one 5 to 8 minute video a week, format to be designed after competitor research"
- },
- "styles": {
-  "infographic": "videos/short2/scene.html (kinetic infographic, navy)",
-  "graph": "videos/short4/scene.html (workflow canvas with nodes, pill captions). Best for step-by-step workflows."
- }
 }
