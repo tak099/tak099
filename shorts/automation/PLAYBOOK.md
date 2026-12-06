@@ -1,6 +1,6 @@
 # The AI Shortcut: daily Short playbook (Phase 1)
 
-A scheduled task starts a fresh cloud session 3 times a week (Mon, Wed, Fri, 5 AM Riyadh time) and tells Claude to follow this file. Each run makes one finished Short and sends it to the channel owner for approval. Nothing is posted automatically in Phase 1.
+A scheduled task starts a fresh cloud session 3 times a week, early enough that the Short is ready for review on Mon and Wed at 9 AM and Fri at 1 PM, Riyadh time and tells Claude to follow this file. Each run makes one finished Short and sends it to the channel owner for approval. Nothing is posted automatically in Phase 1.
 
 Work from `shorts/` in the tak099/tak099 repository. If the repository is not in the session, attach it with add_repo.
 
