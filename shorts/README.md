@@ -17,8 +17,8 @@ Builds finished YouTube Shorts (1080 x 1920, 30 fps) for $0: kinetic infographic
 ## Build a Short
 
 ```bash
-./build.sh short1 dark lofi
-./build.sh short2 dark electro
+./build.sh short1 dark hiphop
+./build.sh short2 dark synthpop
 ```
 
 | Option | Choices |
@@ -28,6 +28,16 @@ Builds finished YouTube Shorts (1080 x 1920, 30 fps) for $0: kinetic infographic
 | Voice | `af_heart` (channel voice), `am_michael`, `am_puck`, `am_fenrir` |
 
 Videos land in `output/`.
+
+## Music by content pillar
+
+| Pillar | Mood |
+| --- | --- |
+| Free tools | `hiphop` (signature sound) |
+| Versus | `synthpop` |
+| Prompt tips | `lofi` |
+| Work smarter | `guitar` |
+| AI news | `electro` |
 
 ## Make a new Short
 
