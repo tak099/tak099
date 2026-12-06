@@ -24,7 +24,7 @@ Builds finished YouTube Shorts (1080 x 1920, 30 fps) for $0: kinetic infographic
 | Option | Choices |
 | --- | --- |
 | Theme | `dark` (channel default), `light`, `pop` |
-| Mood | `lofi`, `electro`, `piano`, `marimba` |
+| Mood | `lofi`, `electro`, `piano`, `marimba`, `guitar`, `hiphop`, `ambient`, `synthpop` |
 | Voice | `af_heart` (channel voice), `am_michael`, `am_puck`, `am_fenrir` |
 
 Videos land in `output/`.
