@@ -71,6 +71,31 @@
  "ideas": [
   {
    "pillar": "Free tools",
+   "topic": "4 free AI tools to make faceless videos: voice, video, captions, music",
+   "evidence": "The Hack Guy 200x, Crealix AI 274x"
+  },
+  {
+   "pillar": "Work smarter",
+   "topic": "Clip a 1-hour video into Shorts for free with AI (evergreen, no GTA money claims)",
+   "evidence": "AI clipping cluster, 9 of 60 Shorts"
+  },
+  {
+   "pillar": "Prompt tips",
+   "topic": "One-line Claude prompts that make animations and maps",
+   "evidence": "AI by Moiz 81x, NoCodeHack 21x"
+  },
+  {
+   "pillar": "Free tools",
+   "topic": "Free AI voice generators that sound human",
+   "evidence": "Havi Decode 5.2x, we use Kokoro ourselves"
+  },
+  {
+   "pillar": "AI news",
+   "topic": "This week's free AI release in 30 seconds (fact-check, post same week)",
+   "evidence": "Bob Curtis 18x, Maverick Maltin 3.8x"
+  },
+  {
+   "pillar": "Free tools",
    "topic": "Free AI tools that remove backgrounds from photos and video"
   },
   {

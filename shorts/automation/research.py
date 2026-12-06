@@ -9,7 +9,7 @@ Needs a YouTube Data API key. In the cloud environment the network proxy adds
 it to every request to www.googleapis.com. Locally, set YT_API_KEY.
 Quota: about 700 of the free 10,000 daily units per run.
 """
-import json, os, re, statistics, sys, datetime as dt
+import json, os, re, statistics, sys, unicodedata, datetime as dt
 import requests
 
 API = "https://www.googleapis.com/youtube/v3/"
@@ -41,7 +41,7 @@ def videos(ids):
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else "research.json"
     days = int(sys.argv[2]) if len(sys.argv) > 2 else 30
-    since = (dt.datetime.utcnow() - dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     queries = [q.strip() for q in open(QUERIES_FILE) if q.strip() and not q.startswith("#")]
 
     # 1. Search: recent short videos per query, most viewed first (100 units each).
@@ -75,11 +75,19 @@ def main():
         if len(views) >= 5:
             normal[cid] = max(statistics.median(views), 1)
 
-    # 4. Score and rank.
-    rows = []
+    # 4. Score and rank. Skip channels too small to compare (normal under 500 views)
+    # and titles that are mostly not English, since our channel is English.
+    rows, skipped = [], 0
     for v in shorts:
         cid = v["snippet"]["channelId"]
         if cid not in normal: continue
+        title = v["snippet"]["title"]
+        letters = [ch for ch in title if unicodedata.category(ch)[0] in "LM"]
+        english = sum(ch.isascii() for ch in letters) / max(len(letters), 1) > 0.9
+        hindi_words = re.search(r"\b(kaise|banaye|karo|mein|wali|kare|tumhara|hai)\b", title, re.I)
+        if normal[cid] < 500 or not english or hindi_words:
+            skipped += 1
+            continue
         views = int(v["statistics"].get("viewCount", 0))
         rows.append({
             "score": round(views / normal[cid], 1),
@@ -105,7 +113,7 @@ def main():
 
     json.dump({"date": dt.date.today().isoformat(), "days": days, "outliers": rows},
               open(out, "w"), indent=1, ensure_ascii=False)
-    print(f"{len(rows)} Shorts scored. Top 10:")
+    print(f"{len(rows)} Shorts scored ({skipped} skipped: tiny channel or not English). Top 10:")
     for r in rows[:10]:
         print(f"{r['score']:>6}x  {r['views']:>9,}  {r['channel'][:22]:<22}  {r['title'][:60]}")
 
