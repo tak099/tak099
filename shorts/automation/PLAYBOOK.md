@@ -21,7 +21,13 @@ mkdir -p runs/$(date +%F)
 python3 automation/research.py runs/$(date +%F)/research.json 30
 ```
 
-Read the top 20 outliers. Skip anything off-niche (gaming, finance tips, celebrity), anything older than 30 days, and anything already covered in `data/content-map.json`.
+If research.py stops with "YouTube API error 400" or 403, no API key is saved yet. Use the web search fallback instead:
+
+1. Run 4 web searches: new free AI tools this week, ChatGPT or Claude or Gemini feature updates this month, trending AI tips for work, AI tool news from the last 7 days.
+2. List 10 candidate topics with the source link and date for each.
+3. Save them to `runs/<date>/research.md`, marked "source: web search, no view data".
+
+Read the top 20 outliers (or the 10 web candidates). Skip anything off-niche (gaming, finance tips, celebrity), anything older than 30 days, and anything already covered in `data/content-map.json`.
 
 ## Step 2. Hook agent
 

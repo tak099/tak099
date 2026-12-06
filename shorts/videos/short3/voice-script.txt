@@ -1,0 +1,20 @@
+SHORT 3: The 4-part prompt formula (Prompt tips, lofi)
+Voice: af_heart. Length: 38.6 s.
+
+0.0  Your AI answers sound bland?
+2.2  Your prompt is missing parts.
+4.2  Google's own guide uses four.
+6.4  One: persona. Who is the AI?
+8.6  Say: you're a friendly team lead.
+11.0 Two: task. Start with a verb.
+13.2 Write a reminder about Friday's deadline.
+15.6 Three: context. Give the background.
+17.8 My team is remote and busy this week.
+20.2 Four: format. Shape the answer.
+22.4 Under 80 words, with two bullet points.
+24.8 Same AI.
+26.4 Look at the difference.
+28.6 Persona, task, context, format.
+30.6 Try it in any AI chat.
+32.6 Save this for your next prompt,
+35.0 and follow The AI Shortcut.

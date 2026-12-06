@@ -12,3 +12,4 @@ Format: date | score | hook type | pattern | source title
 - list: "3 tools that..."
 
 ## Saved hooks
+2026-12-06 | no view data | mistake | Name the symptom the viewer feels ("answers sound bland?"), then promise the missing piece | own hook, web-search run
