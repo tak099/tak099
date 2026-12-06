@@ -17,6 +17,7 @@ KEY = os.environ.get("YT_API_KEY", "proxy-injected")
 HERE = os.path.dirname(os.path.abspath(__file__))
 QUERIES_FILE = os.path.join(HERE, "..", "data", "search-queries.txt")
 WATCHLIST = os.path.join(HERE, "..", "data", "watchlist.json")
+COMPETITORS = os.path.join(HERE, "..", "data", "competitors.json")
 
 def get(endpoint, **params):
     r = requests.get(API + endpoint, params=params,
@@ -52,6 +53,18 @@ def main():
                   relevanceLanguage="en")
         for it in res["items"]:
             found[it["id"]["videoId"]] = q
+
+    # 1b. The 10 competitor channels: their last 30 uploads (1 unit each), like the reference reel.
+    if os.path.exists(COMPETITORS):
+        for c in json.load(open(COMPETITORS))["channels"]:
+            try:
+                items = get("playlistItems", part="contentDetails", maxResults=30,
+                            playlistId="UU" + c["channel_id"][2:])["items"]
+            except SystemExit:
+                continue
+            for x in items:
+                if x["contentDetails"].get("videoPublishedAt", "") >= since:
+                    found.setdefault(x["contentDetails"]["videoId"], "competitor: " + c["name"])
 
     # 2. Stats for every hit (1 unit per 50 videos). Keep Shorts only (60 s or less).
     shorts = [v for v in videos(list(found)) if seconds(v["contentDetails"]["duration"]) <= 60]

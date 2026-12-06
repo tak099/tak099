@@ -36,7 +36,7 @@ const phrases=[[0,2.2,"Want a ^faceless channel?"],[2.2,4.6,"You need *four *thi
 [19.4,21.8,"Use items marked ^Free only."],
 [21.8,23.6,"*Three: ^Clipchamp."],[23.6,26.0,"^Auto ^captions turn speech into text,"],[26.0,28.4,"included in the *free personal plan."],
 [28.4,30.8,"*Four: ^YouTube ^Audio ^Library."],[30.8,33.2,"Filter for *attribution *not *required,"],[33.2,35.6,"and it's ^safe for monetized videos."],
-[35.6,38.0,"Four tools. ^Zero ^dollars."],[38.0,40.4,"*Save this for your first video,"],[40.4,44.0,"and follow ^The ^AI ^Shortcut."]];
+[35.6,38.0,"Four tools. ^Zero ^dollars."],[38.0,40.4,"*Save this for your first video,"],[40.4,44.0,"and follow ^The ^Free ^AI ^Desk."]];
 
 /* icons, drawn around 0,0 */
 const iMic=()=>`<rect x="-19" y="-54" width="38" height="66" rx="19" fill="${INK}"/><path d="M-34 -6 a34 34 0 0 0 68 0" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><line x1="0" y1="28" x2="0" y2="50" stroke="${INK}" stroke-width="7"/><line x1="-22" y1="52" x2="22" y2="52" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><line x1="-8" y1="-36" x2="8" y2="-36" stroke="${PINK}" stroke-width="5" stroke-linecap="round"/>`;
@@ -125,7 +125,7 @@ function sG(t){const u=t-38.0;let o='';
  o+=g(540,u<2.4?y:860-(eo(P(u,2.4,0.4))*90),u<2.4?1:1-0.35*eo(P(u,2.4,0.4)),`<path d="M-90 -130 H90 V130 L0 70 L-90 130Z" fill="${PINK}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M-40 -40 l25 28 l55 -60" stroke="${W}" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
  o+=spark(380,780,P(u,0.6,0.8))+spark(700,740,P(u,0.8,0.8),BLUE);
  const fk=P(u,2.4,0.45),tap=P(u,3.6,0.3),on=u>3.8;
- if(fk>0){o+=g(540,1150,eb(fk)*(u>3.6&&u<3.85?0.94:1),`<rect x="-380" y="-80" width="760" height="160" rx="80" fill="${on?PINK:INK}"/>${g(-300,0,1,iBolt(on?INK:PINK))}<text x="-230" y="-8" font-size="46" font-weight="800" fill="${W}">The AI Shortcut</text><text x="-230" y="42" font-size="32" font-weight="600" fill="${W}" opacity=".85">${on?'Following':'Free AI tool tips, 3x a week'}</text>`);
+ if(fk>0){o+=g(540,1150,eb(fk)*(u>3.6&&u<3.85?0.94:1),`<rect x="-380" y="-80" width="760" height="160" rx="80" fill="${on?PINK:INK}"/>${g(-300,0,1,iBolt(on?INK:PINK))}<text x="-230" y="-8" font-size="46" font-weight="800" fill="${W}">The Free AI Desk</text><text x="-230" y="42" font-size="32" font-weight="600" fill="${W}" opacity=".85">${on?'Following':'Free AI tool tips, 3x a week'}</text>`);
   o+=cursor(700,1170,P(u,3.0,0.6))+ripple(700,1170,tap)}
  return o}
 
@@ -135,7 +135,7 @@ const fmtWord=w=>w[0]==='*'?`<b>${w.slice(1)}</b>`:w[0]==='^'?`<i>${w.slice(1)}<
 window.render=t=>{
  let body='';
  for(const [a,b,f] of scenes){if(t>=a-0.001&&t<b){const out=P(t,b-0.25,0.25),inn=P(t,a,0.22);const sc=(0.94+0.06*eo(inn))*(1+0.1*out);const bl=(1-inn)*6+out*10;body=`<g transform="translate(540 960) scale(${sc}) translate(-540 -960)" opacity="${a===0?1:C(inn*1.5)*(1-out*0.6)}" style="filter:blur(${bl.toFixed(2)}px)">${f(t)}</g>`}}
- body+=`<g opacity=".55">${g(470,1560,0.36,iBolt(INK))}<text x="496" y="1570" font-size="28" font-weight="700" fill="${INK}">@TheAIShortcut</text></g>`;
+ body+=`<g opacity=".55">${g(470,1560,0.36,iBolt(INK))}<text x="496" y="1570" font-size="28" font-weight="700" fill="${INK}">@TheFreeAIDesk</text></g>`;
  S.innerHTML=body;
  const ph=phrases.find(p=>t>=p[0]&&t<p[1])||phrases[phrases.length-1];
  const ws=ph[2].split(' '),dur=(ph[1]-ph[0])*0.6;

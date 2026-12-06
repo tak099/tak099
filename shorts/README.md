@@ -1,4 +1,4 @@
-# The AI Shortcut: Shorts builder
+# The Free AI Desk: Shorts builder
 
 Builds finished YouTube Shorts (1080 x 1920, 30 fps) for $0: kinetic infographic animation, AI voiceover and original music in one MP4.
 

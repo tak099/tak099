@@ -10,7 +10,7 @@ k=Kokoro(os.path.join(M,'kokoro.onnx'),os.path.join(M,'voices.bin'))
 sr=24000;mix=np.zeros(int(total*sr)+sr)
 rep=[]
 for a,b,t in ph:
-    say=t.replace('1080p','ten eighty p').replace('30-second','thirty second').replace('AI Shortcut','A.I. Shortcut')
+    say=t.replace('1080p','ten eighty p').replace('30-second','thirty second').replace('Free AI Desk','Free A.I. Desk')
     sp=1.08
     aud,sr=k.create(say,voice=VOICE,speed=sp,lang='en-us')
     slot=b-a-0.05

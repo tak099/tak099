@@ -1,8 +1,15 @@
-# The AI Shortcut: daily Short playbook (Phase 1)
+# The Free AI Desk: daily Short playbook (Phase 1)
 
 A scheduled task starts a fresh cloud session 3 times a week, early enough that the Short is ready for review on Mon and Wed at 9 AM and Fri at 1 PM, Riyadh time and tells Claude to follow this file. Each run makes one finished Short and sends it to the channel owner for approval. Nothing is posted automatically in Phase 1.
 
-Work from `shorts/` in the tak099/tak099 repository. If the repository is not in the session, attach it with add_repo.
+Work from `shorts/` in the tak099/tak099 repository, on branch `claude/cloud-environment-setup-5auya8`. That branch holds the builder and the channel memory (hook bank, content map, lessons, competitors). Start every run with:
+
+```bash
+git fetch origin claude/cloud-environment-setup-5auya8 && git checkout -B claude/cloud-environment-setup-5auya8 FETCH_HEAD
+cd shorts && bash setup.sh
+```
+
+Push results back to that same branch, so the next run starts smarter. The channel owner authorized this.
 
 ## Rules for every run
 
@@ -20,6 +27,8 @@ Work from `shorts/` in the tak099/tak099 repository. If the repository is not in
 mkdir -p runs/$(date +%F)
 python3 automation/research.py runs/$(date +%F)/research.json 30
 ```
+
+The script searches `data/search-queries.txt` and pulls the last 30 uploads of the 10 channels in `data/competitors.json`, like the reference workflow.
 
 If research.py stops with "YouTube API error 400" or 403, no API key is saved yet. Use the web search fallback instead:
 
@@ -47,7 +56,7 @@ Read the top 20 outliers (or the 10 web candidates). Skip anything off-niche (ga
 
 1. Use the khan-humanizer skill for the voice.
 2. Length: 32 to 45 seconds, about 95 to 120 spoken words.
-3. Structure: hook (0 to 3 s), problem (3 to 8 s), the useful part in 2 or 3 steps, a payoff line, a follow CTA naming The AI Shortcut.
+3. Structure: hook (0 to 3 s), problem (3 to 8 s), the useful part in 2 or 3 steps, a payoff line, a follow CTA naming The Free AI Desk.
 4. The first 3 seconds must make sense with the sound off.
 5. Save `videos/shortN/voice-script.txt` with a timing sheet, the same format as short1 and short2.
 

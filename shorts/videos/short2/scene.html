@@ -48,7 +48,7 @@ const phrases=[[0,2.0,"^ChatGPT, ^Claude or ^Gemini?"],[2.0,4.0,"Stop *guessing 
 [15.0,17.0,"*Step *three: score each answer"],[17.0,18.4,"on three things."],[18.4,20.0,"Is it ^correct?"],[20.0,21.6,"Is it ^clear?"],[21.6,23.6,"Does it ^sound ^like ^you?"],
 [23.6,25.4,"The *highest *score wins"],[25.4,26.6,"for that task."],
 [26.6,29.0,"^Different ^tasks, ^different ^winners."],[29.0,31.2,"So test your *top *three tasks"],[31.2,33.6,"and keep a ^winner for each."],
-[33.6,36.0,"*Comment which AI won for you,"],[36.0,40.0,"and follow ^The ^AI ^Shortcut."]];
+[33.6,36.0,"*Comment which AI won for you,"],[36.0,40.0,"and follow ^The ^Free ^AI ^Desk."]];
 const CH=[[6.0,10.6],[10.6,15.0],[15.0,26.6]],CHL=['01 · TASK','02 · PROMPT','03 · SCORE'];
 
 /* three assistant characters: generic shapes, names as plain text only */
@@ -133,7 +133,7 @@ function sF(t){const u=t-33.6;let o='';
  const cm=[['ChatGPT?',BLUE,-1],['Claude?',PINK,1],['Gemini?',GOLD,-1],['Tell me your winner',SOFT,1]];
  cm.forEach(([txt,c,s],i)=>{const k=P(u,0.2+i*0.35,0.45);if(k>0){const y=700+i*105-(u>2.2?eo(P(u,2.2,0.5))*60:0);o+=g(540+s*60,y,eb(k)*(u>2.2?1-0.25*eo(P(u,2.2,0.5)):1),`<rect x="-300" y="-40" width="600" height="80" rx="40" fill="${c}" stroke="${INK}" stroke-width="5"/><circle cx="-255" cy="0" r="24" fill="${W}" stroke="${INK}" stroke-width="4"/><text x="-215" y="12" font-size="32" font-weight="700" fill="${INK}">${txt}</text>`,u>2.2?1-0.5*eo(P(u,2.2,0.5)):1)}});
  const fk=P(u,2.4,0.45),tap=P(u,3.5,0.3),on=u>3.7;
- if(fk>0){o+=g(540,1180,eb(fk)*(u>3.5&&u<3.75?0.94:1),`<rect x="-380" y="-80" width="760" height="160" rx="80" fill="${on?PINK:INK}"/>${g(-300,0,1,iBolt(on?INK:PINK))}<text x="-230" y="-8" font-size="46" font-weight="800" fill="${W}">The AI Shortcut</text><text x="-230" y="42" font-size="32" font-weight="600" fill="${W}" opacity=".85">${on?'Following':'Free AI tool tips, 3x a week'}</text>`);
+ if(fk>0){o+=g(540,1180,eb(fk)*(u>3.5&&u<3.75?0.94:1),`<rect x="-380" y="-80" width="760" height="160" rx="80" fill="${on?PINK:INK}"/>${g(-300,0,1,iBolt(on?INK:PINK))}<text x="-230" y="-8" font-size="46" font-weight="800" fill="${W}">The Free AI Desk</text><text x="-230" y="42" font-size="32" font-weight="600" fill="${W}" opacity=".85">${on?'Following':'Free AI tool tips, 3x a week'}</text>`);
   const ck=P(u,2.9,0.6);if(ck>0)o+=cursor(700+(1-eo(ck))*200,1200+(1-eo(ck))*250);
   if(tap>0&&tap<1)o+=`<circle cx="700" cy="1200" r="${20+tap*90}" fill="none" stroke="${PINK}" stroke-width="7" opacity="${1-tap}"/>`}
  return o}
@@ -145,7 +145,7 @@ const fmtWord=w=>w[0]==='*'?`<b>${w.slice(1)}</b>`:w[0]==='^'?`<i>${w.slice(1)}<
 window.render=t=>{
  let body='';
  for(const [a,b,f] of scenes){if(t>=a-0.001&&t<b){const out=P(t,b-0.25,0.25),inn=P(t,a,0.22);const sc=(0.94+0.06*eo(inn))*(1+0.1*out);const bl=(1-inn)*6+out*10;body=`<g transform="translate(540 960) scale(${sc}) translate(-540 -960)" opacity="${a===0?1:C(inn*1.5)*(1-out*0.6)}" style="filter:blur(${bl.toFixed(2)}px)">${f(t)}</g>`}}
- body+=`<g opacity=".55">${g(470,1560,0.36,iBolt(INK))}<text x="496" y="1570" font-size="28" font-weight="700" fill="${INK}">@TheAIShortcut</text></g>`;
+ body+=`<g opacity=".55">${g(470,1560,0.36,iBolt(INK))}<text x="496" y="1570" font-size="28" font-weight="700" fill="${INK}">@TheFreeAIDesk</text></g>`;
  S.innerHTML=body;
  const ph=phrases.find(p=>t>=p[0]&&t<p[1])||phrases[phrases.length-1];
  const ws=ph[2].split(' '),dur=(ph[1]-ph[0])*0.6;
