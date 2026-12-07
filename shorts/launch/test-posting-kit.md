@@ -1,0 +1,148 @@
+The Free AI Desk: 2 week test posting kit
+
+Platforms: YouTube Shorts and Instagram Reels
+Time: 7 PM Riyadh time
+Videos: Drive > 08 Approved - Post These (Shorts 3, 4, 5) and 02 Finished Shorts (Shorts 1, 2)
+
+How to post each Short
+YouTube: upload the mp4, paste the title and description, set audience to "No, not made for kids", publish at 7 PM. Then pin the comment.
+Instagram: post as a Reel, paste the caption, pick the clearest frame as cover, share to Feed on.
+
+
+POST 1. Mon 7 Dec. Short 5
+File: Short 05 - 4 free AI tools for faceless videos.mp4
+
+YouTube title
+4 Free AI Tools to Start a Faceless Channel in 2026
+
+YouTube description
+Voice: Kokoro (free, open licence). Visuals: Canva (use items marked Free). Captions: Clipchamp autocaptions (free personal plan). Music: YouTube Audio Library, filter "Attribution not required".
+Check each tool's current terms before you use them. Plans change.
+#Shorts #AItools #FacelessYouTube
+
+Pinned comment
+Which part of making videos takes you the longest?
+
+Instagram caption
+4 free AI tools to start a faceless channel 👇
+1. Voice: Kokoro
+2. Visuals: Canva (Free items)
+3. Captions: Clipchamp
+4. Music: YouTube Audio Library
+Save this for your first video. Which part takes you the longest?
+#aitools #facelesschannel #contentcreator #freetools #aitips
+
+
+POST 2. Wed 9 Dec. Short 4
+File: Short 04 - Turn any meeting into an action plan.mp4
+
+YouTube title
+Turn any meeting into a clear action plan
+
+YouTube description
+Paste your meeting notes into any AI chat. Ask for decisions, action items, owners and due dates, in a table.
+Check every name and date before you send it. AI can get details wrong.
+#Shorts #AItips #Productivity
+
+Pinned comment
+What's the worst meeting habit on your team?
+
+Instagram caption
+Messy meeting notes? Turn them into an action plan in 2 minutes.
+Paste your notes into any AI chat and ask for decisions, action items, owners and due dates, in a table.
+Check names and dates before you send it.
+Save this for your next meeting.
+#aitips #productivity #chatgpt #worksmarter #meetings
+
+
+POST 3. Fri 11 Dec. Short 2
+File: Short 02 - ChatGPT Claude Gemini Test - FINAL.mp4
+
+YouTube title
+ChatGPT, Claude or Gemini? Run this 30-second test
+
+YouTube description
+Pick one real task. Paste the same prompt into all three. Score each answer: correct, clear, sounds like you. Different tasks, different winners.
+#Shorts #ChatGPT #AItips
+
+Pinned comment
+Which AI won your test? Reply with the task and the winner.
+
+Instagram caption
+ChatGPT, Claude or Gemini? Stop guessing.
+1. Pick one real task
+2. Paste the same prompt into all three
+3. Score: correct, clear, sounds like you
+Comment which AI won for you 👇
+#chatgpt #claude #gemini #aitips #aitools
+
+
+POST 4. Mon 14 Dec. Short 1
+File: Short 01 - 3 Free AI Tools - FINAL.mp4
+
+YouTube title
+Stop paying for these 3 apps. Free AI tools instead
+
+YouTube description
+1. Google NotebookLM: ask questions about your PDFs and notes.
+2. Clipchamp: edit videos, auto captions, 1080p export.
+3. Adobe Podcast Enhance: clean up noisy audio in your browser.
+Check each tool's free plan before you rely on it. Plans change.
+#Shorts #AItools #FreeTools
+
+Pinned comment
+Which paid app do you want a free swap for next?
+
+Instagram caption
+Stop paying for these 3 apps 👇
+1. NotebookLM: study your PDFs and notes
+2. Clipchamp: edit with auto captions
+3. Adobe Podcast Enhance: studio sound from a noisy recording
+Save this so you stop overpaying.
+#aitools #freetools #productivity #notebooklm #aitips
+
+
+POST 5. Wed 16 Dec. Short 3
+File: Short 03 - Your AI answers sound bland.mp4
+
+YouTube title
+Your AI answers sound bland? Fix your prompt
+
+YouTube description
+Better AI answers start with 4 parts: persona, task, context, format.
+Try it in ChatGPT, Claude, Gemini or any AI chat.
+Source: Google's Gemini prompting guide
+https://workspace.google.com/intl/en_ph/resources/ai/writing-effective-prompts
+#Shorts #AItips #PromptEngineering
+
+Pinned comment
+Which part do you skip most: persona, task, context or format?
+
+Instagram caption
+Bland AI answers? Your prompt needs 4 parts:
+1. Persona
+2. Task
+3. Context
+4. Format
+Source: Google's Gemini prompting guide.
+Which part do you skip most? 👇
+#aitips #promptengineering #chatgpt #gemini #aitools
+
+
+TEST TRACKER
+Check YouTube Studio > Analytics for each Short, at 48 hours and at 7 days.
+
+Short | Date | YT views 48h | YT views 7d | Viewed vs swiped | Avg % viewed | IG views 7d | Subs gained
+5 | 7 Dec | | | | | |
+4 | 9 Dec | | | | | |
+2 | 11 Dec | | | | | |
+1 | 14 Dec | | | | | |
+3 | 16 Dec | | | | | |
+
+Pass marks
+Viewed vs swiped: 60% or higher (the hook works)
+Average % viewed: 70% or higher (the video holds attention)
+
+Decision on 23 Dec
+3 or more Shorts pass: keep The Free AI Desk and restart the weekly runs.
+Fewer than 3 pass: switch to the money facts channel.
