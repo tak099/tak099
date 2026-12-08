@@ -9,7 +9,7 @@ YouTube: upload the mp4, paste the title and description, set audience to "No, n
 Instagram: post as a Reel, paste the caption, pick the clearest frame as cover, share to Feed on.
 
 
-POST 1. Wed 9 Dec. Short 5
+POST 1. Tue 8 Dec. Short 5
 File: Short 05 - 4 free AI tools for faceless videos.mp4
 
 YouTube title
@@ -33,7 +33,7 @@ Save this for your first video. Which part takes you the longest?
 #aitools #facelesschannel #contentcreator #freetools #aitips
 
 
-POST 2. Fri 11 Dec. Short 4
+POST 2. Thu 10 Dec. Short 4
 File: Short 04 - Turn any meeting into an action plan.mp4
 
 YouTube title
@@ -55,7 +55,7 @@ Save this for your next meeting.
 #aitips #productivity #chatgpt #worksmarter #meetings
 
 
-POST 3. Mon 14 Dec. Short 2
+POST 3. Sat 12 Dec. Short 2
 File: Short 02 - ChatGPT Claude Gemini Test - FINAL.mp4
 
 YouTube title
@@ -77,7 +77,7 @@ Comment which AI won for you 👇
 #chatgpt #claude #gemini #aitips #aitools
 
 
-POST 4. Wed 16 Dec. Short 1
+POST 4. Mon 14 Dec. Short 1
 File: Short 01 - 3 Free AI Tools - FINAL.mp4
 
 YouTube title
@@ -102,7 +102,7 @@ Save this so you stop overpaying.
 #aitools #freetools #productivity #notebooklm #aitips
 
 
-POST 5. Fri 18 Dec. Short 3
+POST 5. Wed 16 Dec. Short 3
 File: Short 03 - Your AI answers sound bland.mp4
 
 YouTube title
@@ -133,16 +133,16 @@ TEST TRACKER
 Check YouTube Studio > Analytics for each Short, at 48 hours and at 7 days.
 
 Short | Date | YT views 48h | YT views 7d | Viewed vs swiped | Avg % viewed | IG views 7d | Subs gained
-5 | 9 Dec | | | | | |
-4 | 11 Dec | | | | | |
-2 | 14 Dec | | | | | |
-1 | 16 Dec | | | | | |
-3 | 18 Dec | | | | | |
+5 | 8 Dec | | | | | |
+4 | 10 Dec | | | | | |
+2 | 12 Dec | | | | | |
+1 | 14 Dec | | | | | |
+3 | 16 Dec | | | | | |
 
 Pass marks
 Viewed vs swiped: 60% or higher (the hook works)
 Average % viewed: 70% or higher (the video holds attention)
 
-Decision on 25 Dec
+Decision on 23 Dec
 3 or more Shorts pass: keep The Free AI Desk and restart the weekly runs.
 Fewer than 3 pass: switch to the money facts channel.
