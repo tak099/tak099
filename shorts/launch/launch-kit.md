@@ -19,13 +19,13 @@ Launch day: Monday 7 December 2026. Posting time: 7 PM Riyadh time, Mon, Wed and
 ## About text (paste into Channel description)
 AI, made clear for everyone.
 
-Every Monday, Wednesday and Friday, you get one short, clear lesson: a free tool, a better prompt or a faster way to work.
+Short, clear lessons on free AI tools, better prompts and faster ways to work.
 
 Every tool claim is fact-checked against the tool's own website before it goes live. If a tool costs money, we say so.
 
 Our videos use animated graphics and an AI voice. No hype, no fake income claims.
 
-Business enquiries: add your email here
+Business enquiries: use the email button on this page.
 
 ## Channel keywords
 free AI tools, AI tips, ChatGPT tips, Claude tips, Gemini tips, AI for work, productivity, prompt tips, faceless video tools
