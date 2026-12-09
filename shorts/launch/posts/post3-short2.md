@@ -1,4 +1,4 @@
-POST 3. Sat 12 Dec, 7 PM Riyadh time. Short 2
+POST 3. Fri 11 Dec, 7 PM Riyadh time. Short 2
 
 Files
 Video: short2-dark-synthpop.mp4

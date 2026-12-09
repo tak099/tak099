@@ -1,4 +1,4 @@
-POST 5. Wed 16 Dec, 7 PM Riyadh time. Short 3
+POST 5. Tue 15 Dec, 7 PM Riyadh time. Short 3
 
 Files
 Video: short3-dark-lofi.mp4

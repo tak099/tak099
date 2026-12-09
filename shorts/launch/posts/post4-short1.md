@@ -1,4 +1,4 @@
-POST 4. Mon 14 Dec, 7 PM Riyadh time. Short 1
+POST 4. Sun 13 Dec, 7 PM Riyadh time. Short 1
 
 Files
 Video: short1-dark-hiphop.mp4

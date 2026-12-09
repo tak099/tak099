@@ -1,4 +1,4 @@
-POST 2. Thu 10 Dec, 7 PM Riyadh time. Short 4
+POST 2. Wed 9 Dec, 7 PM Riyadh time. Short 4
 
 Files
 Video: short4-dark-guitar.mp4
