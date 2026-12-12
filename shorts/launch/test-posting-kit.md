@@ -153,3 +153,5 @@ Short 5 (4 free tools): 35 views after 3 days 21 hours, 0 likes
 Short 4 (meetings): 4 views after 3 days 3 hours, 0 likes
 Short 2 (ChatGPT vs Claude vs Gemini): 418 views after 22 hours, 1 like
 Channel: 451 views, 1.3 watch hours, 0 subscribers (28 days)
+Channel engagement (28 days): 45.7% stayed to watch, 54.3% swiped away. Engaged views 212 of 451. Watch time 1.3 h (about 10 s per view).
+Diagnosis: hook pass mark (60%) missed. Openings fade in from a near-empty frame, and Short 2 never answers the question its title asks.
