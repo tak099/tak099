@@ -158,4 +158,4 @@ Diagnosis: hook pass mark (60%) missed. Openings fade in from a near-empty frame
 
 13 Dec, about 7 PM Riyadh
 Short 6 (real Claude chat) posted on Instagram: https://www.instagram.com/reel/Dg5RocmolYa/
-YouTube link: pending
+YouTube: https://youtube.com/shorts/ZItOerzHAKA (public, 16:09 UTC, 7:09 PM Riyadh)
