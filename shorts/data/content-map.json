@@ -94,6 +94,19 @@
       "views_3d": null,
       "normal_views": null,
       "posted_at": "2026-12-13T16:09:41Z"
+    },
+    {
+      "id": "short7",
+      "date": "2026-12-13",
+      "pillar": "Versus",
+      "style": "real-chat",
+      "series": "Same question, 4 AIs",
+      "topic": "Which AI is the best? You can't pick yourself (ChatGPT, Gemini, Grok picked Claude; Claude picked ChatGPT)",
+      "hook_type": "question",
+      "status": "ready",
+      "url": "",
+      "views_3d": null,
+      "normal_views": null
     }
   ],
   "ideas": [

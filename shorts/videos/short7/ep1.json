@@ -1,0 +1,10 @@
+[
+{"id":"hook","who":"ai","say":"I asked four AIs one question. Which AI is the best? But they can't pick themselves.","caption":"I asked ^4 ^AIs: which AI is the *best? But they can't pick *themselves."},
+{"id":"gpt","who":"ai","say":"ChatGPT went first. Its answer? Claude.","caption":"^ChatGPT went first. Its answer? *Claude."},
+{"id":"gem","who":"ai","say":"Gemini? Also Claude. And it said, Claude sounds less robotic than ChatGPT. Ouch.","caption":"^Gemini? Also *Claude. And it said Claude sounds less ^robotic than ChatGPT. Ouch."},
+{"id":"grok","who":"ai","say":"Grok? Claude. Again.","caption":"^Grok? *Claude. Again."},
+{"id":"tally","who":"ai","say":"Three out of four. So who did Claude pick?","caption":"^3 out of ^4. So who did *Claude pick?"},
+{"id":"cl","who":"ai","say":"It thought about it... and picked ChatGPT.","caption":"It thought about it... and picked ^ChatGPT."},
+{"id":"clwhy","who":"ai","say":"Its reason: I picked ChatGPT for all-round use, not because it wins every category.","caption":"\"I picked ChatGPT for ^all-round ^use, not because it wins every category.\""},
+{"id":"cta","who":"ai","say":"So who's right? Comment your pick below.","caption":"So who's *right? ^Comment ^your ^pick below."}
+]
