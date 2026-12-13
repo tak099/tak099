@@ -1,26 +1,28 @@
-POST. Short 6: I asked AI what it would do as a human for one day
-Files: output/short6-dark-piano.mp4, videos/short6/thumbnail-1080x1920.jpg
-Length: 33.5 seconds. New format: full first frame, answer in order, comment question at the end.
+POST. Short 6: I asked Claude AI what it would do as a human for one day (real chat)
+Files: output/short6-real-chat.mp4, videos/short6/thumbnail-real-1080x1920.jpg
+Length: 52 seconds. Real screenshot, Claude's exact words.
 
 YOUTUBE
 Title
-I asked AI what it would do if it were human for 1 day
+I asked Claude AI what it would do as a human for 1 day (real answer)
 
 Description
-I asked an AI one question: what would you do if you became human for a day?
-It skipped the big adventures. A sunrise, a real meal, a hug, a night sky.
+I asked Claude AI one question: what if you became human for a day?
+This is its real, unedited answer. A sunrise, biryani in Hyderabad, a hug and a night sky.
+Then the honest part: a meal, a walk, a conversation.
 What would you do with one day? Tell me in the comments.
-#Shorts #AI #ArtificialIntelligence
+#Shorts #ClaudeAI #AI
 
-Settings: thumbnail upload, not made for kids, altered content No, public.
+Settings: upload the thumbnail, not made for kids, altered content No, public.
 Pin this comment: What's the first thing YOU would do with one free day?
 
 INSTAGRAM (Reel)
 Caption
-I asked AI: "What would you do if you became human for a day?" 🤖
-Its answer: watch a sunrise, taste biryani in Hyderabad, be bad at guitar, look at the stars and hug someone.
-No big adventures. Just the small things.
+I asked Claude AI: "What if you became human for a day?" 🤖
+This is its real answer. Watch a sunrise. Eat biryani in Hyderabad. Hug someone, because it has no idea what a hug feels like.
+No big adventures. Just a meal, a walk, a conversation.
 What would you do with one day? 👇
-#ai #artificialintelligence #chatgpt #humanity #aitools
+#claudeai #ai #artificialintelligence #aitools #humanity
 
+Cover: use the thumbnail image.
 Comment: What's the first thing YOU would do with one free day?
