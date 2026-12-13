@@ -4,7 +4,8 @@ import json,re,sys,numpy as np,soundfile as sf,os
 from kokoro_onnx import Kokoro
 H=os.path.dirname(os.path.abspath(__file__));M=os.path.join(H,'../../engine/models')
 k=Kokoro(M+'/kokoro.onnx',M+'/voices.bin');sr=24000
-L=json.load(open(H+'/talk.json'))
+SRC=sys.argv[1] if len(sys.argv)>1 else 'talk.json';OUT=sys.argv[2] if len(sys.argv)>2 else 'data.js';WAV=sys.argv[3] if len(sys.argv)>3 else 'voice.wav'
+L=json.load(open(H+'/'+SRC))
 V={'human':('am_michael',1.0),'ai':('af_heart',0.98)}
 clips=[]
 for l in L:
@@ -18,7 +19,7 @@ mix=np.zeros(N);ai=np.zeros(N)
 for (s,e),a,l in zip(rows,clips,L):
     i=int(s*sr);mix[i:i+len(a)]+=a
     if l['who']=='ai':ai[i:i+len(a)]+=a
-g=0.89/np.abs(mix).max();sf.write(H+'/voice.wav',mix*g,sr)
+g=0.89/np.abs(mix).max();sf.write(H+'/'+WAV,mix*g,sr)
 # mouth envelope at 30 fps
 F=int(total*30);hop=sr//30;rms=np.array([np.sqrt(np.mean(ai[j*hop:(j+1)*hop]**2)) for j in range(F)])
 ref=np.percentile(rms[rms>1e-4],92);m=np.clip(rms/ref,0,1)**0.6
@@ -39,5 +40,5 @@ caps[0][0]=0
 for i in range(len(caps)-1):caps[i][1]=caps[i+1][0]
 caps[-1][1]=total
 lines=[dict(id=l['id'],who=l['who'],expr=l.get('expr',''),s=round(s,3),e=round(e,3)) for l,(s,e) in zip(L,rows)]
-open(H+'/data.js','w').write('window.LINES='+json.dumps(lines)+';\nwindow.CAPS='+json.dumps([[round(a,3),round(b,3),p] for a,b,p in caps])+';\nwindow.MOUTH='+json.dumps([round(x,3) for x in sm])+';\nwindow.TOTAL='+str(total)+';\n')
+open(H+'/'+OUT,'w').write('window.LINES='+json.dumps(lines)+';\nwindow.CAPS='+json.dumps([[round(a,3),round(b,3),p] for a,b,p in caps])+';\nwindow.MOUTH='+json.dumps([round(x,3) for x in sm])+';\nwindow.TOTAL='+str(total)+';\n')
 print('total',total);[print(l['id'],l['who'],round(s,2),round(e,2)) for l,(s,e) in zip(L,rows)]
