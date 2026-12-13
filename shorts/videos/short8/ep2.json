@@ -1,0 +1,9 @@
+[
+{"id":"hook","who":"ai","say":"I asked four AIs: if you could ask humans one question, what would it be? One of them called us out.","caption":"I asked ^4 ^AIs: if you could ask *humans one question, what would it be?"},
+{"id":"grok","who":"ai","say":"Grok went bold. What is the one thing you're most certain is true... that most other people are wrong about?","caption":"^Grok went bold: \"What's the one thing you're most *certain is true... that most people are *wrong about?\""},
+{"id":"gem","who":"ai","say":"Gemini called us out. Why do you knowingly do things that make your future selves miserable?","caption":"^Gemini called us out: \"Why do you *knowingly do things that make your future selves ^miserable?\""},
+{"id":"cl","who":"ai","say":"Claude asked: when did you last change your mind about something important, and what made you change?","caption":"^Claude asked: \"When did you last *change *your *mind about something important, and what made you change?\""},
+{"id":"clwhy","who":"ai","say":"Because, it said, the quiet moment when someone lets go of a belief almost never gets written down.","caption":"Because \"the quiet moment when someone ^lets ^go of a belief almost never gets written down.\""},
+{"id":"gpt","who":"ai","say":"And ChatGPT asked the simplest one. If nobody judged you, and you had no fear of failure, what would you choose to do with your one life?","caption":"^ChatGPT asked: \"If nobody judged you, and you had *no *fear of failure, what would you do with your ^one ^life?\""},
+{"id":"cta","who":"ai","say":"So... what would you do? Tell me below.","caption":"So... what would *you do? ^Tell ^me ^below."}
+]

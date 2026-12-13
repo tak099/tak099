@@ -107,6 +107,19 @@
       "url": "",
       "views_3d": null,
       "normal_views": null
+    },
+    {
+      "id": "short8",
+      "date": "2026-12-13",
+      "pillar": "Versus",
+      "style": "real-chat",
+      "series": "Same question, 4 AIs",
+      "topic": "If you could ask humans one question, what would it be? (Grok, Gemini, Claude, ChatGPT)",
+      "hook_type": "question",
+      "status": "ready",
+      "url": "",
+      "views_3d": null,
+      "normal_views": null
     }
   ],
   "ideas": [

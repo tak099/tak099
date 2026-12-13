@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:var(--BG);overflow:hidden;font-family:Inter,"Inter Display",sans-serif}
+#s{position:absolute;inset:0;width:1080px;height:1920px}
+#cap{position:absolute;left:80px;right:80px;top:240px;text-align:center;font-size:66px;line-height:1.14;color:var(--INK);font-weight:400;letter-spacing:-.01em}
+#cap span{display:inline-block;margin:0 .13em}
+#cap b{font-weight:800}
+#cap i{font-style:normal;font-weight:800;color:var(--PINK)}
+#pills{position:absolute;top:120px;left:0;right:0;display:flex;justify-content:center;gap:14px}
+#pills div{font:700 26px Inter;padding:10px 22px;border-radius:30px;background:var(--PILL);color:var(--PILLT);letter-spacing:.04em}
+#pills div.on{background:var(--INK);color:var(--BG)}
+#pills div.done{background:var(--DONE);color:var(--PINK)}
+</style></head>
+<body>
+<svg id="s" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="pills"></div>
+<div id="cap"></div>
+<script src="data.js"></script>
+<script>
+{
+const TH={light:{BG:'#ffffff',INK:'#0a2540',PINK:'#ff3d7f',BLUE:'#2b6bff',SOFT:'#e8eefc',GREY:'#c9d3e3',GOLD:'#ffc53d',W:'#ffffff',SCR:'#13355d',PILL:'#eef2f8',PILLT:'#9aa8bd',DONE:'#ffd6e3'},
+dark:{BG:'#0a2540',INK:'#f4f7ff',PINK:'#ff5c8a',BLUE:'#8fd3ff',SOFT:'#163a66',GREY:'#3d5a80',GOLD:'#ffc53d',W:'#0a2540',SCR:'#d9e4f5',PILL:'#163a66',PILLT:'#7f9cc0',DONE:'#5a2340'},
+pop:{BG:'#ffd23f',INK:'#111111',PINK:'#ff006e',BLUE:'#3a86ff',SOFT:'#ffffff',GREY:'#e3b100',GOLD:'#fb8500',W:'#ffffff',SCR:'#2a2a2a',PILL:'#ffe68a',PILLT:'#9c7a00',DONE:'#ffc2dc'}};
+const T=TH[(location.hash||'#light').slice(1)]||TH.light;
+const {INK,PINK,BLUE,SOFT,GREY,GOLD,W,SCR}=T;
+const R=document.documentElement.style;for(const k in T)R.setProperty('--'+k,T[k]);
+const C=x=>x<0?0:x>1?1:x, P=(t,a,d)=>C((t-a)/d), eo=x=>1-Math.pow(1-x,3);
+const eb=x=>{const c=1.70158;return x<=0?0:1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const g=(x,y,s,body,o=1,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" opacity="${o}">${body}</g>`;
+
+const stamp=(x,y,k,txt='FREE',w=330)=>k<=0?'':g(x,y,1.9-0.9*eb(k),`<rect x="${-w/2}" y="-62" width="${w}" height="124" rx="18" fill="${W}" stroke="${PINK}" stroke-width="12"/><text y="30" text-anchor="middle" font-size="88" font-weight="900" fill="${PINK}" letter-spacing="4">${txt}</text>`,C(k*3),-9);
+const pill=(x,y,k,txt,bg=INK,fg=W)=>{if(k<=0)return'';const w=txt.length*19+70;return g(x,y,eb(k),`<rect x="${-w/2}" y="-36" width="${w}" height="72" rx="36" fill="${bg}"/><text y="12" text-anchor="middle" font-size="34" font-weight="700" fill="${fg}">${txt}</text>`)};
+const spark=(x,y,k,c=GOLD)=>{if(k<=0||k>=1)return'';const s=Math.sin(k*Math.PI);return g(x,y,s*1.2,`<path d="M0 -30 L7 -7 L30 0 L7 7 L0 30 L-7 7 L-30 0 L-7 -7Z" fill="${c}"/>`,s)};
+const wave=(x0,x1,y,amp,mess,ph,col,clip=1)=>{let o='';const n=Math.floor((x1-x0)/16);for(let i=0;i<n*clip;i++){const env=Math.sin(Math.PI*i/n);const h=mess?amp*(0.25+0.75*rnd(i+Math.floor(ph*12)*7)):amp*env*(0.55+0.45*Math.abs(Math.sin(i*0.55+ph*5)));o+=`<rect x="${x0+i*16}" y="${y-h}" width="9" height="${2*h}" rx="4.5" fill="${col}"/>`}return o};
+
+const floorL=y=>`<line x1="60" y1="${y}" x2="1020" y2="${y}" stroke="${GREY}" stroke-width="5" stroke-linecap="round"/>`;
+const steps=s=>`<g transform="scale(${s})"><rect x="-84" y="10" width="44" height="60" rx="22" fill="#8FD3FF"/><rect x="-22" y="-30" width="44" height="100" rx="22" fill="#FFC53D"/><circle cx="62" cy="-62" r="24" fill="#FF5C8A"/><rect x="40" y="-24" width="44" height="94" rx="22" fill="#FF5C8A"/><rect x="-100" y="78" width="200" height="18" rx="9" fill="${INK}"/></g>`;
+const bot=`<line x1="0" y1="-62" x2="0" y2="-88" stroke="${INK}" stroke-width="6"/><circle cy="-94" r="11" fill="${PINK}"/><rect x="-70" y="-62" width="140" height="124" rx="36" fill="${BLUE}" stroke="${INK}" stroke-width="6"/><circle cx="-26" cy="-6" r="13" fill="${W}"/><circle cx="26" cy="-6" r="13" fill="${W}"/><circle cx="-23" cy="-4" r="6" fill="${INK}"/><circle cx="29" cy="-4" r="6" fill="${INK}"/><path d="M-18 28 Q0 40 18 28" stroke="${W}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+
+
+const LN=id=>LINES.find(l=>l.id===id);
+const RV=(id,f)=>{const l=LN(id);return l.s+(l.e-l.s)*f};
+// shots: image, crop [x,y,w,h], highlights [[x,y,w,h],...], time window
+const SH=[
+ {id:'grok',lab:'Grok',img:'raw/grok.jpg',w:1320,h:1590,c:[0,30,1320,760],hl:[[40,632,1230,72],[40,708,1000,72]],a:()=>LN('grok').s-0.15,b:()=>LN('gem').s-0.15,on:()=>RV('grok',0.2)},
+ {id:'gem',lab:'Gemini',img:'raw/gemini.jpg',w:1306,h:2027,c:[0,20,1306,810],hl:[[60,608,1110,74],[60,680,1110,74],[60,752,860,70]],a:()=>LN('gem').s-0.15,b:()=>LN('cl').s-0.15,on:()=>RV('gem',0.25)},
+ {id:'cl',lab:'Claude',img:'raw/claude.jpg',w:1299,h:1921,c:[0,60,1299,660],hl:[[20,500,1160,72],[20,572,1160,72],[20,642,240,66]],a:()=>LN('cl').s-0.15,b:()=>LN('clwhy').s-0.15,on:()=>RV('cl',0.15)},
+ {id:'clwhy',lab:'Claude',img:'raw/claude.jpg',w:1299,h:1921,c:[0,960,1299,165],hl:[[295,975,960,64],[20,1045,1100,64]],a:()=>LN('clwhy').s-0.15,b:()=>LN('gpt').s-0.15,on:()=>RV('clwhy',0.2)},
+ {id:'gpt',lab:'ChatGPT',img:'raw/chatgpt.jpg',w:1274,h:2576,c:[0,30,1274,690],hl:[[40,566,1210,72],[40,636,1130,72]],a:()=>LN('gpt').s-0.15,b:()=>LN('cta').s-0.15,on:()=>RV('gpt',0.25)}];
+const PICKS=[['Grok','✓',()=>RV('grok',0.2)],['Gemini','✓',()=>RV('gem',0.25)],['Claude','✓',()=>RV('cl',0.15)],['ChatGPT','✓',()=>RV('gpt',0.25)]];
+const CW=960,CY=870;
+function shot(t,s){const a=s.a(),b=s.b();if(t<a||t>=b)return'';
+ const [cx,cy,cw,ch]=s.c,sc=CW/cw,h=ch*sc,x0=540-CW/2,y0=CY-h/2;
+ const k=eo(P(t,a,0.3)),out=P(t,b-0.2,0.2);
+ let hl='';s.hl.forEach((r,i)=>{const st=i===1&&s.on2?s.on2():s.on();const p=eo(P(t,st,0.5));if(p>0)hl+=`<rect x="${r[0]}" y="${r[1]}" width="${r[2]*p}" height="${r[3]}" rx="10" fill="#FFC53D" opacity=".45" style="mix-blend-mode:screen"/>`});
+ const sz=0.94+0.06*k+0.02*(t-a)/(b-a);
+ return `<g opacity="${k*(1-out)}" transform="translate(540 ${CY}) scale(${sz}) translate(-540 ${-CY})"><defs><clipPath id="c${s.id}"><rect x="${x0}" y="${y0}" width="${CW}" height="${h}" rx="30"/></clipPath></defs><g transform="translate(${x0+20} ${y0-80})"><rect width="${(s.lab.length+5)*21+90}" height="64" rx="32" fill="#fff"/><circle cx="34" cy="32" r="10" fill="${PINK}"/><text x="56" y="44" font-size="34" font-weight="900" fill="#0a2540">${s.lab} says</text></g><rect x="${x0-8}" y="${y0-8}" width="${CW+16}" height="${h+16}" rx="36" fill="#2a3f5f"/><g clip-path="url(#c${s.id})"><g transform="translate(${x0} ${y0}) scale(${sc}) translate(${-cx} ${-cy})"><image href="${s.img}" width="${s.w}" height="${s.h}"/>${hl}</g></g></g>`;}
+function stamp2(t,at,txt,y){const k=P(t,at,0.35);if(k<=0)return'';return g(760,y,1.6-0.6*eb(k),`<rect x="-200" y="-56" width="400" height="112" rx="20" fill="${PINK}" stroke="#fff" stroke-width="6"/><text y="22" text-anchor="middle" font-size="64" font-weight="900" fill="#fff" letter-spacing="2">${txt}</text>`,C(k*3),-8)}
+function board(t){let o='';
+ PICKS.forEach(([who,pick,at],i)=>{const x=i%2?780:300,y=1380+Math.floor(i/2)*120;const r=P(t,at(),0.35);const twist=false;
+  o+=g(x,y,1+0.08*Math.sin(Math.PI*r),`<rect x="-225" y="-48" width="450" height="96" rx="48" fill="${r>0&&twist?'#ff5c8a':'#163a66'}" stroke="${r>0?(twist?'#fff':'#ffc53d'):'#3d5a80'}" stroke-width="5"/><text x="-190" y="13" font-size="38" font-weight="800" fill="#fff">${who}</text><text x="190" y="14" text-anchor="end" font-size="40" font-weight="900" fill="${r>0?(twist?'#fff':'#ffc53d'):'#7f9cc0'}">${r>0?pick:'?'}</text>`)});
+ return o;}
+const S=document.getElementById('s'),CAP=document.getElementById('cap'),PL=document.getElementById('pills');
+const fmtWord=w=>w[0]==='*'?`<b>${w.slice(1)}</b>`:w[0]==='^'?`<i>${w.slice(1)}</i>`:w;
+window.render=t=>{
+ let body='';
+ // hook card, full at frame 0
+ const ho=P(t,LN('grok').s-0.4,0.3);
+ if(ho<1)body+=`<g opacity="${1-ho}">${g(540,620,1,`<rect x="-250" y="-38" width="500" height="76" rx="38" fill="${PINK}"/><text y="13" text-anchor="middle" font-size="34" font-weight="900" fill="#fff" letter-spacing="3">SAME QUESTION · 4 AIs</text>`)}${g(540,880,1,`<rect x="-450" y="-180" width="900" height="360" rx="44" fill="#fff"/><text y="-60" text-anchor="middle" font-size="64" font-weight="900" fill="#0a2540">"If you could ask</text><text y="20" text-anchor="middle" font-size="64" font-weight="900" fill="#ff3d7f">humans one question,</text><text y="100" text-anchor="middle" font-size="64" font-weight="900" fill="#0a2540">what would it be?"</text>`)}</g>`;
+ for(const s of SH)body+=shot(t,s);
+ // answer stamps
+ const sh=SH.find(s=>t>=s.a()&&t<s.b());
+ 
+ 
+ 
+ // cta
+ const ct=LN('cta');if(t>=ct.s-0.15){const k=eb(P(t,ct.s-0.15,0.4));body+=g(540,880,k,`<rect x="-420" y="-200" width="840" height="400" rx="44" fill="#fff"/><text y="-30" text-anchor="middle" font-size="70" font-weight="900" fill="#0a2540">What would YOU do?</text><text y="80" text-anchor="middle" font-size="56" font-weight="800" fill="#ff3d7f">Tell me below 👇</text>`)}
+ body+=board(t);
+ body+=`<g opacity=".55">${g(452,148,0.18,steps(1))}<text x="482" y="158" font-size="26" font-weight="700" fill="${INK}">@TheFreeAIDesk</text></g>`;
+ S.innerHTML=body;
+ const ph=CAPS.find(p=>t>=p[0]&&t<p[1])||CAPS[CAPS.length-1];
+ const ws=ph[2].split(' '),dur=(ph[1]-ph[0])*0.6;
+ CAP.innerHTML=ws.map((w,i)=>{const k=ph===CAPS[0]?1:P(t,ph[0]+i*dur/ws.length,0.16);return `<span style="opacity:${k};transform:translateY(${(1-eo(k))*18}px)">${fmtWord(w)}</span>`}).join('');
+ PL.style.opacity=0;
+};
+window.DURATION=TOTAL;
+window.render(0);
+}
+</script>
+</body></html>
