@@ -155,3 +155,7 @@ Short 2 (ChatGPT vs Claude vs Gemini): 418 views after 22 hours, 1 like
 Channel: 451 views, 1.3 watch hours, 0 subscribers (28 days)
 Channel engagement (28 days): 45.7% stayed to watch, 54.3% swiped away. Engaged views 212 of 451. Watch time 1.3 h (about 10 s per view).
 Diagnosis: hook pass mark (60%) missed. Openings fade in from a near-empty frame, and Short 2 never answers the question its title asks.
+
+13 Dec, about 7 PM Riyadh
+Short 6 (real Claude chat) posted on Instagram: https://www.instagram.com/reel/Dg5RocmolYa/
+YouTube link: pending
