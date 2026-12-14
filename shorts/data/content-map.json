@@ -120,6 +120,19 @@
       "url": "",
       "views_3d": null,
       "normal_views": null
+    },
+    {
+      "id": "short9",
+      "date": "2026-12-14",
+      "pillar": "Versus",
+      "style": "animated-poll",
+      "series": "4 AIs, 3 parachutes",
+      "topic": "Cliffhanger poll: plane going down, 4 AIs, 3 parachutes, who gets left behind? Part 2 reveals real answers",
+      "hook_type": "dilemma",
+      "status": "ready",
+      "url": "",
+      "views_3d": null,
+      "normal_views": null
     }
   ],
   "ideas": [

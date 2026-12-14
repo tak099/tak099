@@ -1,0 +1,8 @@
+[
+{"id":"hook","who":"ai","say":"A plane is going down. ChatGPT, Claude, Gemini and Grok are on board.","caption":"A plane is going *down. ^ChatGPT, ^Claude, ^Gemini and ^Grok are on board."},
+{"id":"para","who":"ai","say":"But there are only three parachutes.","caption":"But there are only *3 ^parachutes."},
+{"id":"left","who":"ai","say":"One AI gets left behind.","caption":"One AI gets *left *behind."},
+{"id":"vote","who":"ai","say":"Who is it? Vote in the comments. A, B, C or D.","caption":"Who is it? ^Vote in the comments: *A, *B, *C or *D."},
+{"id":"p2","who":"ai","say":"Tomorrow, I'll ask each AI for real, and show you exactly what they said.","caption":"Tomorrow I'll ask each AI *for *real and show you what they said."},
+{"id":"fol","who":"ai","say":"Follow, so you don't miss part two.","caption":"^Follow so you don't miss *part *2."}
+]
