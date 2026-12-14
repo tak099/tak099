@@ -159,3 +159,10 @@ Diagnosis: hook pass mark (60%) missed. Openings fade in from a near-empty frame
 13 Dec, about 7 PM Riyadh
 Short 6 (real Claude chat) posted on Instagram: https://www.instagram.com/reel/Dg5RocmolYa/
 YouTube: https://youtube.com/shorts/ZItOerzHAKA (public, 16:09 UTC, 7:09 PM Riyadh)
+
+14 Dec, about 10:20 PM Riyadh (YouTube Studio app)
+Short 9 (4 AIs, 3 parachutes, poll): 266 views in 3 h 20 min, 1 like, 1 comment (first organic comment: "A because chatgpt cant let me in")
+Short 6 (real Claude chat): 26 views in 22 h, 0 likes, 0 comments
+Short 3 (3 free apps): 10 views in 1 day 18 h
+Channel: 509 views, 1.5 watch hours, 0 subscribers (28 days)
+Read: multi-AI poll with a question in the title earns a test batch fast. Single-AI real-chat at 52 s did not.
