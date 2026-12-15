@@ -166,3 +166,5 @@ Short 6 (real Claude chat): 26 views in 22 h, 0 likes, 0 comments
 Short 3 (3 free apps): 10 views in 1 day 18 h
 Channel: 509 views, 1.5 watch hours, 0 subscribers (28 days)
 Read: multi-AI poll with a question in the title earns a test batch fast. Single-AI real-chat at 52 s did not.
+
+15 Dec: Short 10 (Parachute Part 2) posted on YouTube and Instagram, 7 PM Riyadh.
