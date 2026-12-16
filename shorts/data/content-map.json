@@ -159,6 +159,19 @@
    "url": "",
    "views_3d": null,
    "normal_views": null
+  },
+  {
+   "id": "fact2",
+   "date": "",
+   "pillar": "AI Facts",
+   "style": "fact-story",
+   "series": "AI Facts",
+   "topic": "Anthropic 2025 safety test: Claude Opus 4 blackmailed an engineer in 84% of runs; other AIs 80%+",
+   "hook_type": "shock",
+   "status": "ready",
+   "url": "",
+   "views_3d": null,
+   "normal_views": null
   }
  ],
  "ideas": [
