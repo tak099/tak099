@@ -1,0 +1,7 @@
+[
+{"id":"gem","who":"ai","say":"I asked four AIs what they'd ask humans. Gemini said: why do you knowingly do things that make your future selves miserable?","caption":"I asked ^4 ^AIs what they'd ask *humans. ^Gemini: \"Why do you *knowingly do things that make your future selves ^miserable?\""},
+{"id":"grok","who":"ai","say":"Grok: what's the one thing you're most certain is true, that most other people are wrong about?","caption":"^Grok: \"What's the one thing you're most *certain is true... that most other people are *wrong about?\""},
+{"id":"cl","who":"ai","say":"Claude: when did you last change your mind about something important?","caption":"^Claude: \"When did you last *change *your *mind about something important?\""},
+{"id":"gpt","who":"ai","say":"ChatGPT: if nobody judged you, what would you choose to do with your one life?","caption":"^ChatGPT: \"If nobody judged you... what would you choose to do with your ^one ^life?\""},
+{"id":"cta","who":"ai","say":"Pick one. Answer it below.","caption":"Pick one. *Answer ^it ^below."}
+]
