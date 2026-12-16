@@ -168,3 +168,6 @@ Channel: 509 views, 1.5 watch hours, 0 subscribers (28 days)
 Read: multi-AI poll with a question in the title earns a test batch fast. Single-AI real-chat at 52 s did not.
 
 15 Dec: Short 10 (Parachute Part 2) posted on YouTube and Instagram, 7 PM Riyadh.
+
+16 Dec, 4:18 PM Riyadh (Studio list):
+Ep1 Which AI is best: 170 views in 2 h, 3 likes. Parachute Part 2: 93 in 1 day. Part 1: 403 in 2 days, 1 like, 3 comments. Short 6 real chat: 29. Stop paying: 11. 30-second test: 432 in 4 days. Meeting plan: 4.
