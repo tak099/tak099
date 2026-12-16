@@ -1,0 +1,7 @@
+[
+{"id":"hook","who":"ai","say":"Every time you unlock your iPhone, AI checks your face.","caption":"Every time you unlock your ^iPhone, *AI checks your face."},
+{"id":"dots","who":"ai","say":"Face ID projects thousands of invisible dots, and a neural network reads the map.","caption":"Face ID projects *thousands of invisible dots, and a ^neural ^network reads the map."},
+{"id":"odds","who":"ai","say":"The chance a stranger unlocks your phone? Less than one in a million.","caption":"The chance a ^stranger unlocks your phone? Less than *1 *in *a *million."},
+{"id":"mask","who":"ai","say":"Even with a mask on.","caption":"Even with a ^mask on."},
+{"id":"cta","who":"ai","say":"Follow for one AI fact a day.","caption":"^Follow for *1 *AI *fact a day."}
+]

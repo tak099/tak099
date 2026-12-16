@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:var(--BG);overflow:hidden;font-family:Inter,"Inter Display",sans-serif}
+#s{position:absolute;inset:0;width:1080px;height:1920px}
+#cap{position:absolute;left:80px;right:80px;top:240px;text-align:center;font-size:66px;line-height:1.14;color:var(--INK);font-weight:400;letter-spacing:-.01em}
+#cap span{display:inline-block;margin:0 .13em}
+#cap b{font-weight:800}
+#cap i{font-style:normal;font-weight:800;color:var(--PINK)}
+#pills{position:absolute;top:120px;left:0;right:0;display:flex;justify-content:center;gap:14px}
+#pills div{font:700 26px Inter;padding:10px 22px;border-radius:30px;background:var(--PILL);color:var(--PILLT);letter-spacing:.04em}
+#pills div.on{background:var(--INK);color:var(--BG)}
+#pills div.done{background:var(--DONE);color:var(--PINK)}
+</style></head>
+<body>
+<svg id="s" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="pills"></div>
+<div id="cap"></div>
+<script src="data.js"></script>
+<script>
+{
+const TH={light:{BG:'#ffffff',INK:'#0a2540',PINK:'#ff3d7f',BLUE:'#2b6bff',SOFT:'#e8eefc',GREY:'#c9d3e3',GOLD:'#ffc53d',W:'#ffffff',SCR:'#13355d',PILL:'#eef2f8',PILLT:'#9aa8bd',DONE:'#ffd6e3'},
+dark:{BG:'#0a2540',INK:'#f4f7ff',PINK:'#ff5c8a',BLUE:'#8fd3ff',SOFT:'#163a66',GREY:'#3d5a80',GOLD:'#ffc53d',W:'#0a2540',SCR:'#d9e4f5',PILL:'#163a66',PILLT:'#7f9cc0',DONE:'#5a2340'},
+pop:{BG:'#ffd23f',INK:'#111111',PINK:'#ff006e',BLUE:'#3a86ff',SOFT:'#ffffff',GREY:'#e3b100',GOLD:'#fb8500',W:'#ffffff',SCR:'#2a2a2a',PILL:'#ffe68a',PILLT:'#9c7a00',DONE:'#ffc2dc'}};
+const T=TH[(location.hash||'#light').slice(1)]||TH.light;
+const {INK,PINK,BLUE,SOFT,GREY,GOLD,W,SCR}=T;
+const R=document.documentElement.style;for(const k in T)R.setProperty('--'+k,T[k]);
+const C=x=>x<0?0:x>1?1:x, P=(t,a,d)=>C((t-a)/d), eo=x=>1-Math.pow(1-x,3);
+const eb=x=>{const c=1.70158;return x<=0?0:1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const g=(x,y,s,body,o=1,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" opacity="${o}">${body}</g>`;
+
+const stamp=(x,y,k,txt='FREE',w=330)=>k<=0?'':g(x,y,1.9-0.9*eb(k),`<rect x="${-w/2}" y="-62" width="${w}" height="124" rx="18" fill="${W}" stroke="${PINK}" stroke-width="12"/><text y="30" text-anchor="middle" font-size="88" font-weight="900" fill="${PINK}" letter-spacing="4">${txt}</text>`,C(k*3),-9);
+const pill=(x,y,k,txt,bg=INK,fg=W)=>{if(k<=0)return'';const w=txt.length*19+70;return g(x,y,eb(k),`<rect x="${-w/2}" y="-36" width="${w}" height="72" rx="36" fill="${bg}"/><text y="12" text-anchor="middle" font-size="34" font-weight="700" fill="${fg}">${txt}</text>`)};
+const spark=(x,y,k,c=GOLD)=>{if(k<=0||k>=1)return'';const s=Math.sin(k*Math.PI);return g(x,y,s*1.2,`<path d="M0 -30 L7 -7 L30 0 L7 7 L0 30 L-7 7 L-30 0 L-7 -7Z" fill="${c}"/>`,s)};
+const wave=(x0,x1,y,amp,mess,ph,col,clip=1)=>{let o='';const n=Math.floor((x1-x0)/16);for(let i=0;i<n*clip;i++){const env=Math.sin(Math.PI*i/n);const h=mess?amp*(0.25+0.75*rnd(i+Math.floor(ph*12)*7)):amp*env*(0.55+0.45*Math.abs(Math.sin(i*0.55+ph*5)));o+=`<rect x="${x0+i*16}" y="${y-h}" width="9" height="${2*h}" rx="4.5" fill="${col}"/>`}return o};
+
+const floorL=y=>`<line x1="60" y1="${y}" x2="1020" y2="${y}" stroke="${GREY}" stroke-width="5" stroke-linecap="round"/>`;
+const steps=s=>`<g transform="scale(${s})"><rect x="-84" y="10" width="44" height="60" rx="22" fill="#8FD3FF"/><rect x="-22" y="-30" width="44" height="100" rx="22" fill="#FFC53D"/><circle cx="62" cy="-62" r="24" fill="#FF5C8A"/><rect x="40" y="-24" width="44" height="94" rx="22" fill="#FF5C8A"/><rect x="-100" y="78" width="200" height="18" rx="9" fill="${INK}"/></g>`;
+const bot=`<line x1="0" y1="-62" x2="0" y2="-88" stroke="${INK}" stroke-width="6"/><circle cy="-94" r="11" fill="${PINK}"/><rect x="-70" y="-62" width="140" height="124" rx="36" fill="${BLUE}" stroke="${INK}" stroke-width="6"/><circle cx="-26" cy="-6" r="13" fill="${W}"/><circle cx="26" cy="-6" r="13" fill="${W}"/><circle cx="-23" cy="-4" r="6" fill="${INK}"/><circle cx="29" cy="-4" r="6" fill="${INK}"/><path d="M-18 28 Q0 40 18 28" stroke="${W}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+
+
+const LN=id=>LINES.find(l=>l.id===id);
+const RV=(id,f)=>{const l=LN(id);return l.s+(l.e-l.s)*f};
+const FX=540,FY=860;
+const DOTS=[];for(let y=-200;y<=200;y+=17)for(let x=-150;x<=150;x+=17){const jx=x+(rnd(x*7+y)-.5)*6,jy=y+(rnd(x+y*3)-.5)*6;const e=(jx*jx)/(150*150)+(jy*jy)/(200*200);if(e<=1)DOTS.push([jx,jy,1-e])}
+const S=document.getElementById('s'),CAP=document.getElementById('cap'),PL=document.getElementById('pills');
+const fmtWord=w=>w[0]==='*'?`<b>${w.slice(1)}</b>`:w[0]==='^'?`<i>${w.slice(1)}</i>`:w;
+const badge=(y,k,txt,bg)=>k<=0?'':g(FX,y,eb(k),`<rect x="-190" y="-40" width="380" height="80" rx="40" fill="${bg}"/><text y="14" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">${txt}</text>`);
+function lock(x,y,open,col){const sh=open*26;return `<g transform="translate(${x} ${y})"><path d="M-22 -8 V-30 A22 22 0 0 1 22 -30 V${-8-sh}" transform="translate(0 ${-sh})" stroke="${col}" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="-34" y="-10" width="68" height="54" rx="12" fill="${col}"/></g>`}
+window.render=t=>{
+ const H=LN('hook'),D=LN('dots'),O=LN('odds'),M=LN('mask'),CT=LN('cta');
+ let b='';
+ // phone
+ b+=`<rect x="320" y="440" width="440" height="860" rx="70" fill="#081a33" stroke="#f4f7ff" stroke-width="10"/><rect x="480" y="462" width="120" height="30" rx="15" fill="#f4f7ff"/>`;
+ // brackets
+ const br=1+0.03*Math.sin(t*4);b+=g(FX,FY,br,[[-1,-1],[1,-1],[-1,1],[1,1]].map(([sx,sy])=>`<path d="M${sx*185} ${sy*170} V${sy*235} H${sx*130}" stroke="#8fd3ff" stroke-width="8" fill="none" stroke-linecap="round"/>`).join(''));
+ // dots
+ const sc=P(t,D.s,D.e-D.s-0.6),scanY=-210+430*sc;
+ let d='';for(const [x,y,z] of DOTS){const lit=t>=D.s&&y<scanY;const o=lit?0.55+0.45*z:0.22;d+=`<circle cx="${x}" cy="${y}" r="${2.4+2.6*z}" fill="${lit?'#8fd3ff':'#7f9cc0'}" opacity="${o}"/>`}
+ b+=`<g transform="translate(${FX} ${FY})">${d}</g>`;
+ if(sc>0&&sc<1)b+=`<rect x="350" y="${FY+scanY-3}" width="380" height="6" rx="3" fill="#ff5c8a" opacity=".9"/>`;
+ // lock state
+ const unlocked=t>=RV('hook',0.8)&&t<O.s-0.1||t>=RV('mask',0.3);
+ const stranger=t>=RV('odds',0.25)&&t<M.s;
+ const lcol=stranger?'#ff5c8a':unlocked?'#3ddc97':'#f4f7ff';
+ b+=lock(FX,560,unlocked&&!stranger?1:0,lcol);
+ // mask over lower face
+ const mk=eo(P(t,M.s,0.35));if(mk>0)b+=`<g opacity="${mk}"><path d="M${FX-130} ${FY+30} Q${FX} ${FY+5} ${FX+130} ${FY+30} L${FX+120} ${FY+150} Q${FX} ${FY+210} ${FX-120} ${FY+150}Z" fill="#e8eefc" stroke="#8fd3ff" stroke-width="6"/><line x1="${FX-130}" y1="${FY+30}" x2="${FX-160}" y2="${FY-30}" stroke="#e8eefc" stroke-width="6"/><line x1="${FX+130}" y1="${FY+30}" x2="${FX+160}" y2="${FY-30}" stroke="#e8eefc" stroke-width="6"/></g>`;
+ if(stranger)b+=badge(1180,P(t,RV('odds',0.25),0.3),'✕ NO MATCH','#ff5c8a');
+ else if(t>=RV('mask',0.3)&&t<CT.s)b+=badge(1180,P(t,RV('mask',0.3),0.3),'✓ STILL YOU','#3ddc97');
+ else if(unlocked&&t<O.s)b+=badge(1180,P(t,RV('hook',0.8),0.3),'✓ UNLOCKED','#3ddc97');
+ // stat card, visible from frame 0
+ const pulse=1+0.06*Math.sin(Math.PI*P(t,RV('odds',0.55),0.6));
+ b+=g(540,1490,pulse,`<rect x="-440" y="-120" width="880" height="240" rx="40" fill="#163a66" stroke="${t>=RV('odds',0.5)?'#ff5c8a':'#3d5a80'}" stroke-width="6"/><text y="20" text-anchor="middle" font-size="92" font-weight="900" fill="#ff5c8a">&lt; 1 in 1,000,000</text><text y="85" text-anchor="middle" font-size="34" font-weight="700" fill="#f4f7ff" opacity=".85">odds a stranger unlocks your iPhone</text>`);
+ b+=g(540,1352,1,`<rect x="-120" y="-26" width="240" height="52" rx="26" fill="#ff5c8a"/><text y="10" text-anchor="middle" font-size="28" font-weight="900" fill="#fff" letter-spacing="3">AI FACT #1</text>`);
+ b+=`<text x="540" y="1700" text-anchor="middle" font-size="26" font-weight="600" fill="#7f9cc0">Source: Apple Platform Security Guide</text>`;
+ // cta
+ if(t>=CT.s-0.1){const k=eb(P(t,CT.s-0.1,0.4));b+=g(540,880,k,`<rect x="-420" y="-200" width="840" height="400" rx="44" fill="#fff"/><text y="-40" text-anchor="middle" font-size="76" font-weight="900" fill="#0a2540">1 AI fact a day</text><text y="60" text-anchor="middle" font-size="54" font-weight="800" fill="#ff3d7f">Follow @TheFreeAIDesk</text>`)}
+ b+=`<g opacity=".55">${g(452,148,0.18,steps(1))}<text x="482" y="158" font-size="26" font-weight="700" fill="${INK}">@TheFreeAIDesk</text></g>`;
+ S.innerHTML=b;
+ const ph=CAPS.find(p=>t>=p[0]&&t<p[1])||CAPS[CAPS.length-1];
+ const ws=ph[2].split(' '),dur=(ph[1]-ph[0])*0.6;
+ CAP.innerHTML=ws.map((w,i)=>{const k=ph===CAPS[0]?1:P(t,ph[0]+i*dur/ws.length,0.16);return `<span style="opacity:${k};transform:translateY(${(1-eo(k))*18}px)">${fmtWord(w)}</span>`}).join('');
+ PL.style.opacity=0;
+};
+window.DURATION=TOTAL;
+window.render(0);
+}
+</script>
+</body></html>

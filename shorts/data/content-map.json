@@ -146,6 +146,19 @@
    "url": "",
    "views_3d": null,
    "normal_views": null
+  },
+  {
+   "id": "fact1",
+   "date": "",
+   "pillar": "AI Facts",
+   "style": "fact-card",
+   "series": "AI Facts",
+   "topic": "Face ID: less than 1 in 1,000,000 odds a stranger unlocks your iPhone, even with a mask",
+   "hook_type": "stat",
+   "status": "ready",
+   "url": "",
+   "views_3d": null,
+   "normal_views": null
   }
  ],
  "ideas": [

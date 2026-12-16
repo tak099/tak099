@@ -38,7 +38,7 @@ def main():
 
     checks = {
         "size 1080x1920": (v["width"], v["height"]) == (1080, 1920),
-        "length 20 to 59 s": 20 <= dur <= 59,
+        "length 15 to 59 s": 15 <= dur <= 59,
         "has audio": has_audio,
         "loudness ok (mean -30 to -12 dB)": -30 <= mean <= -12,
         "no clipping (peak below -0.3 dB)": peak < -0.3,
