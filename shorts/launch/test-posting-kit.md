@@ -173,3 +173,5 @@ Read: multi-AI poll with a question in the title earns a test batch fast. Single
 Ep1 Which AI is best: 170 views in 2 h, 3 likes. Parachute Part 2: 93 in 1 day. Part 1: 403 in 2 days, 1 like, 3 comments. Short 6 real chat: 29. Stop paying: 11. 30-second test: 432 in 4 days. Meeting plan: 4.
 
 16 Dec, stayed to watch (28 days): channel 30.7%. 30-second test 47.2%, Parachute Part 2 24.4%, Parachute Part 1 15.6%.
+
+17 Dec, Instagram Ep1 (Which AI is best): 284 views, 228 viewers, avg watch 13 s of 32 s, 4 likes, 1 comment, 0 follows, still climbing.
