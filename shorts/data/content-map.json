@@ -172,6 +172,19 @@
    "url": "",
    "views_3d": null,
    "normal_views": null
+  },
+  {
+   "id": "fact3",
+   "date": "2026-12-17",
+   "pillar": "AI Facts",
+   "style": "fact-story",
+   "series": "AI Facts",
+   "topic": "Palisade Research 2025: OpenAI o3 sabotaged shutdown script 7/100 with instruction, 79/100 without",
+   "hook_type": "shock",
+   "status": "ready",
+   "url": "",
+   "views_3d": null,
+   "normal_views": null
   }
  ],
  "ideas": [

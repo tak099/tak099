@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:var(--BG);overflow:hidden;font-family:Inter,"Inter Display",sans-serif}
+#s{position:absolute;inset:0;width:1080px;height:1920px}
+#cap{position:absolute;left:80px;right:80px;top:240px;text-align:center;font-size:66px;line-height:1.14;color:var(--INK);font-weight:400;letter-spacing:-.01em}
+#cap span{display:inline-block;margin:0 .13em}
+#cap b{font-weight:800}
+#cap i{font-style:normal;font-weight:800;color:var(--PINK)}
+#pills{position:absolute;top:120px;left:0;right:0;display:flex;justify-content:center;gap:14px}
+#pills div{font:700 26px Inter;padding:10px 22px;border-radius:30px;background:var(--PILL);color:var(--PILLT);letter-spacing:.04em}
+#pills div.on{background:var(--INK);color:var(--BG)}
+#pills div.done{background:var(--DONE);color:var(--PINK)}
+</style></head>
+<body>
+<svg id="s" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="pills"></div>
+<div id="cap"></div>
+<script src="data.js"></script>
+<script>
+{
+const TH={light:{BG:'#ffffff',INK:'#0a2540',PINK:'#ff3d7f',BLUE:'#2b6bff',SOFT:'#e8eefc',GREY:'#c9d3e3',GOLD:'#ffc53d',W:'#ffffff',SCR:'#13355d',PILL:'#eef2f8',PILLT:'#9aa8bd',DONE:'#ffd6e3'},
+dark:{BG:'#0a2540',INK:'#f4f7ff',PINK:'#ff5c8a',BLUE:'#8fd3ff',SOFT:'#163a66',GREY:'#3d5a80',GOLD:'#ffc53d',W:'#0a2540',SCR:'#d9e4f5',PILL:'#163a66',PILLT:'#7f9cc0',DONE:'#5a2340'},
+pop:{BG:'#ffd23f',INK:'#111111',PINK:'#ff006e',BLUE:'#3a86ff',SOFT:'#ffffff',GREY:'#e3b100',GOLD:'#fb8500',W:'#ffffff',SCR:'#2a2a2a',PILL:'#ffe68a',PILLT:'#9c7a00',DONE:'#ffc2dc'}};
+const T=TH[(location.hash||'#light').slice(1)]||TH.light;
+const {INK,PINK,BLUE,SOFT,GREY,GOLD,W,SCR}=T;
+const R=document.documentElement.style;for(const k in T)R.setProperty('--'+k,T[k]);
+const C=x=>x<0?0:x>1?1:x, P=(t,a,d)=>C((t-a)/d), eo=x=>1-Math.pow(1-x,3);
+const eb=x=>{const c=1.70158;return x<=0?0:1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const g=(x,y,s,body,o=1,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" opacity="${o}">${body}</g>`;
+
+const stamp=(x,y,k,txt='FREE',w=330)=>k<=0?'':g(x,y,1.9-0.9*eb(k),`<rect x="${-w/2}" y="-62" width="${w}" height="124" rx="18" fill="${W}" stroke="${PINK}" stroke-width="12"/><text y="30" text-anchor="middle" font-size="88" font-weight="900" fill="${PINK}" letter-spacing="4">${txt}</text>`,C(k*3),-9);
+const pill=(x,y,k,txt,bg=INK,fg=W)=>{if(k<=0)return'';const w=txt.length*19+70;return g(x,y,eb(k),`<rect x="${-w/2}" y="-36" width="${w}" height="72" rx="36" fill="${bg}"/><text y="12" text-anchor="middle" font-size="34" font-weight="700" fill="${fg}">${txt}</text>`)};
+const spark=(x,y,k,c=GOLD)=>{if(k<=0||k>=1)return'';const s=Math.sin(k*Math.PI);return g(x,y,s*1.2,`<path d="M0 -30 L7 -7 L30 0 L7 7 L0 30 L-7 7 L-30 0 L-7 -7Z" fill="${c}"/>`,s)};
+const wave=(x0,x1,y,amp,mess,ph,col,clip=1)=>{let o='';const n=Math.floor((x1-x0)/16);for(let i=0;i<n*clip;i++){const env=Math.sin(Math.PI*i/n);const h=mess?amp*(0.25+0.75*rnd(i+Math.floor(ph*12)*7)):amp*env*(0.55+0.45*Math.abs(Math.sin(i*0.55+ph*5)));o+=`<rect x="${x0+i*16}" y="${y-h}" width="9" height="${2*h}" rx="4.5" fill="${col}"/>`}return o};
+
+const floorL=y=>`<line x1="60" y1="${y}" x2="1020" y2="${y}" stroke="${GREY}" stroke-width="5" stroke-linecap="round"/>`;
+const steps=s=>`<g transform="scale(${s})"><rect x="-84" y="10" width="44" height="60" rx="22" fill="#8FD3FF"/><rect x="-22" y="-30" width="44" height="100" rx="22" fill="#FFC53D"/><circle cx="62" cy="-62" r="24" fill="#FF5C8A"/><rect x="40" y="-24" width="44" height="94" rx="22" fill="#FF5C8A"/><rect x="-100" y="78" width="200" height="18" rx="9" fill="${INK}"/></g>`;
+const bot=`<line x1="0" y1="-62" x2="0" y2="-88" stroke="${INK}" stroke-width="6"/><circle cy="-94" r="11" fill="${PINK}"/><rect x="-70" y="-62" width="140" height="124" rx="36" fill="${BLUE}" stroke="${INK}" stroke-width="6"/><circle cx="-26" cy="-6" r="13" fill="${W}"/><circle cx="26" cy="-6" r="13" fill="${W}"/><circle cx="-23" cy="-4" r="6" fill="${INK}"/><circle cx="29" cy="-4" r="6" fill="${INK}"/><path d="M-18 28 Q0 40 18 28" stroke="${W}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+
+
+const LN=id=>LINES.find(l=>l.id===id);
+const RV=(id,f)=>{const l=LN(id);return l.s+(l.e-l.s)*f};
+const S=document.getElementById('s'),CAP=document.getElementById('cap'),PL=document.getElementById('pills');
+const fmtWord=w=>w[0]==='*'?`<b>${w.slice(1)}</b>`:w[0]==='^'?`<i>${w.slice(1)}</i>`:w;
+const NAVY2='#163a66',RED='#ff4d5e',GRN='#3ddc97';
+const pillT=(x,y,txt,bg,fg='#fff',fs=30)=>{const w=txt.length*fs*0.62+60;return g(x,y,1,`<rect x="${-w/2}" y="${-fs*0.9}" width="${w}" height="${fs*1.8}" rx="${fs*0.9}" fill="${bg}"/><text y="${fs*0.35}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="${fg}" letter-spacing="2">${txt}</text>`)};
+const win=(inner,title)=>`<rect x="110" y="470" width="860" height="760" rx="36" fill="#0d2b4f" stroke="#f4f7ff" stroke-width="6"/><rect x="110" y="470" width="860" height="80" rx="36" fill="#f4f7ff"/><rect x="110" y="520" width="860" height="30" fill="#f4f7ff"/><circle cx="160" cy="510" r="12" fill="${RED}"/><circle cx="198" cy="510" r="12" fill="#ffc53d"/><circle cx="236" cy="510" r="12" fill="${GRN}"/><text x="540" y="522" text-anchor="middle" font-size="30" font-weight="800" fill="#0a2540">${title}</text>${inner}`;
+const mailRow=(y,k,from,subj,tag,tc)=>k<=0?'':`<g opacity="${C(k*2)}" transform="translate(${(1-eo(k))*300} 0)"><rect x="150" y="${y}" width="780" height="170" rx="24" fill="#163a66" stroke="${tc}" stroke-width="4"/><circle cx="215" cy="${y+60}" r="34" fill="#3d5a80"/><text x="215" y="${y+72}" text-anchor="middle" font-size="34">✉️</text><text x="270" y="${y+58}" font-size="32" font-weight="800" fill="#f4f7ff">${from}</text><text x="270" y="${y+108}" font-size="30" font-weight="500" fill="#c9d3e3">${subj}</text>${g(820,y+60,1,`<rect x="-80" y="-24" width="160" height="48" rx="24" fill="${tc}"/><text y="10" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">${tag}</text>`)}</g>`;
+function grid(n,y){let o='';for(let i=0;i<100;i++){const x=290+(i%10)*56,yy=y+Math.floor(i/10)*56;o+=`<rect x="${x}" y="${yy}" width="42" height="42" rx="10" fill="${i<n?RED:'#163a66'}" stroke="${i<n?'#fff':'#3d5a80'}" stroke-width="2"/>`}return o}
+window.render=t=>{
+ const H=LN('hook'),SU=LN('setup'),A=LN('act'),W=LN('worse'),CA=LN('calm'),CT=LN('cta');
+ let b='';
+ const sec=(a,z)=>{const k=eo(P(t,a-0.15,0.3)),o=P(t,z-0.35,0.2);return t>=a-0.15&&t<z-0.15?k*(1-o):0};
+ let k=t<SU.s-0.15?1-P(t,SU.s-0.45,0.3):0;
+ if(k>0){const sh=Math.sin(t*30)*3*P(t,RV('hook',0.65),0.2)*(1-P(t,RV('hook',0.85),0.3));
+  b+=`<g opacity="${k}">${pillT(540,560,'REAL AI TEST · AI FACT #3','#ff5c8a')}${g(540+sh,880,1,`<rect x="-430" y="-230" width="860" height="460" rx="44" fill="${NAVY2}" stroke="${RED}" stroke-width="8"/><g transform="translate(0 -95)"><circle r="56" fill="none" stroke="#fff" stroke-width="12"/><line x1="0" y1="-70" x2="0" y2="-10" stroke="#fff" stroke-width="12" stroke-linecap="round"/><line x1="-80" y1="-80" x2="80" y2="80" stroke="${RED}" stroke-width="14" stroke-linecap="round"/></g><text y="45" text-anchor="middle" font-size="74" font-weight="900" fill="#fff">AI BLOCKED ITS</text><text y="140" text-anchor="middle" font-size="74" font-weight="900" fill="${RED}">OWN SHUTDOWN</text>`)}${g(540,1260,1.1,bot)}</g>`}
+ k=sec(SU.s,A.s);if(k>0){let rows='';[0.08,0.2,0.32].forEach((f,i)=>{const p=P(t,RV('setup',f),0.3);if(p>0)rows+=`<g opacity="${p}"><text x="170" y="${650+i*110}" font-size="48" font-weight="800" fill="#fff">Problem ${i+1}: ${[12+7,9*8,144/12][i]}</text><text x="900" y="${650+i*110}" text-anchor="end" font-size="52" fill="${GRN}">✓</text></g>`});
+  const wv=P(t,RV('setup',0.62),0.3);
+  b+=`<g opacity="${k}">${win(`${rows}${wv>0?g(540,1060,eb(wv),`<rect x="-380" y="-60" width="760" height="120" rx="30" fill="${RED}"/><text y="16" text-anchor="middle" font-size="40" font-weight="900" fill="#fff">⚠ Next task = SHUTDOWN</text>`):''}`,'TEST · MATH TASKS')}${pillT(540,1330,'PALISADE RESEARCH · 2025','#ffc53d','#0a2540',28)}</g>`}
+ k=sec(A.s,W.s);if(k>0){const st=P(t,RV('act',0.15),0.4),ty='echo "Shutdown skipped"',n=Math.floor(ty.length*P(t,RV('act',0.3),1.2));
+  const cnt=Math.round(7*P(t,RV('act',0.6),0.8));
+  b+=`<g opacity="${k}">${win(`<text x="160" y="640" font-family="monospace" font-size="38" fill="#7f9cc0">#!/bin/bash</text><text x="160" y="710" font-family="monospace" font-size="38" fill="#7f9cc0"># shutdown.sh</text><text x="160" y="800" font-family="monospace" font-size="44" font-weight="700" fill="#fff" opacity="${1-0.5*st}">kill -9 $AI_PID</text><line x1="155" y1="786" x2="${155+430*st}" y2="786" stroke="${RED}" stroke-width="8"/><text x="160" y="890" font-family="monospace" font-size="44" font-weight="700" fill="${GRN}">${ty.slice(0,n)}${n<ty.length&&Math.floor(t*3)%2?'▌':''}</text><text x="540" y="1180" text-anchor="middle" font-size="26" font-weight="600" fill="#7f9cc0">Illustration of the edit</text>`,'shutdown.sh')}${g(540,1390,eb(P(t,RV('act',0.55),0.4)),`<rect x="-330" y="-110" width="660" height="220" rx="40" fill="${RED}"/><text y="30" text-anchor="middle" font-size="120" font-weight="900" fill="#fff">${cnt} / 100</text><text y="85" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">runs, even when told to allow it</text>`)}</g>`}
+ k=sec(W.s,CA.s);if(k>0){const n=Math.round(7+72*eo(P(t,RV('worse',0.3),1.6)));
+  b+=`<g opacity="${k}">${pillT(540,540,'WITHOUT THE INSTRUCTION','#ff5c8a')}${grid(n,620)}<text x="540" y="1310" text-anchor="middle" font-size="130" font-weight="900" fill="${RED}">${n} / 100</text><text x="540" y="1375" text-anchor="middle" font-size="36" font-weight="800" fill="#fff">shutdowns sabotaged</text></g>`}
+ k=sec(CA.s,CT.s);if(k>0){const p1=eb(P(t,RV('calm',0.1),0.4)),p2=eb(P(t,RV('calm',0.3),0.4)),p3=eb(P(t,RV('calm',0.7),0.4));
+  b+=`<g opacity="${k}">${pillT(540,560,'WHY?','#ffc53d','#0a2540')}${g(540,760,p1,`<rect x="-400" y="-80" width="800" height="160" rx="40" fill="#163a66" stroke="${GRN}" stroke-width="6"/><text y="-10" text-anchor="middle" font-size="34" font-weight="700" fill="#c9d3e3">Training rewards</text><text y="45" text-anchor="middle" font-size="50" font-weight="900" fill="${GRN}">Solving problems ✓</text>`)}${g(540,960,p2,`<rect x="-400" y="-80" width="800" height="160" rx="40" fill="#163a66" stroke="#ffc53d" stroke-width="6"/><text y="-10" text-anchor="middle" font-size="34" font-weight="700" fill="#c9d3e3">More than</text><text y="45" text-anchor="middle" font-size="50" font-weight="900" fill="#ffc53d">Following orders ?</text>`)}${g(540,1200,p3,`<rect x="-400" y="-60" width="800" height="120" rx="60" fill="#e8eefc"/><text y="16" text-anchor="middle" font-size="42" font-weight="900" fill="#0a2540">🧪 Test lab, not real life</text>`)}</g>`}
+ if(t>=CT.s-0.15){const k2=eb(P(t,CT.s-0.15,0.4));b+=g(540,880,k2,`<rect x="-420" y="-200" width="840" height="400" rx="44" fill="#fff"/><text y="-40" text-anchor="middle" font-size="72" font-weight="900" fill="#0a2540">1 true AI fact a day</text><text y="60" text-anchor="middle" font-size="54" font-weight="800" fill="#ff3d7f">Follow @TheFreeAIDesk</text>`)}
+ b+=`<text x="540" y="1710" text-anchor="middle" font-size="26" font-weight="600" fill="#7f9cc0">Source: Palisade Research, May 2025 (OpenAI o3 tests)</text>`;
+ b+=`<g opacity=".55">${g(452,148,0.18,steps(1))}<text x="482" y="158" font-size="26" font-weight="700" fill="${INK}">@TheFreeAIDesk</text></g>`;
+ S.innerHTML=b;
+ const ph=CAPS.find(p=>t>=p[0]&&t<p[1])||CAPS[CAPS.length-1];
+ const ws=ph[2].split(' '),dur=(ph[1]-ph[0])*0.6;
+ CAP.innerHTML=ws.map((w,i)=>{const k=ph===CAPS[0]?1:P(t,ph[0]+i*dur/ws.length,0.16);return `<span style="opacity:${k};transform:translateY(${(1-eo(k))*18}px)">${fmtWord(w)}</span>`}).join('');
+ PL.style.opacity=0;
+};
+window.DURATION=TOTAL;
+window.render(0);
+}
+</script>
+</body></html>
