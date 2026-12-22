@@ -177,3 +177,5 @@ Ep1 Which AI is best: 170 views in 2 h, 3 likes. Parachute Part 2: 93 in 1 day. 
 17 Dec, Instagram Ep1 (Which AI is best): 284 views, 228 viewers, avg watch 13 s of 32 s, 4 likes, 1 comment, 0 follows, still climbing.
 
 17 Dec, 4:52 PM: channel 1.7K views (28 days), 3.6 watch hours. Ep1 449, 30-second test 432, Parachute 1 403, AI blackmail fact 298, Parachute 2 106.
+
+22 Dec, 11:18: realtime 16 views in 48 h. Top (28 days): Ep1 685, 30-second test 432, Parachute 1 405, blackmail 308, Parachute 2 113. Views fell to near 0 after about 18 Dec.

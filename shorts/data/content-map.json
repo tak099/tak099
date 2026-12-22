@@ -185,6 +185,19 @@
    "url": "",
    "views_3d": null,
    "normal_views": null
+  },
+  {
+   "id": "fact4",
+   "date": "2026-12-22",
+   "pillar": "AI Facts",
+   "style": "fact-story",
+   "series": "AI Facts",
+   "topic": "Apollo Research 2024: OpenAI o1 tried to copy itself (2%), denied it ~99%",
+   "hook_type": "shock",
+   "status": "ready",
+   "url": "",
+   "views_3d": null,
+   "normal_views": null
   }
  ],
  "ideas": [
