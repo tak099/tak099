@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:var(--BG);overflow:hidden;font-family:Inter,"Inter Display",sans-serif}
+#s{position:absolute;inset:0;width:1080px;height:1920px}
+#cap{position:absolute;left:80px;right:80px;top:240px;text-align:center;font-size:66px;line-height:1.14;color:var(--INK);font-weight:400;letter-spacing:-.01em}
+#cap span{display:inline-block;margin:0 .13em}
+#cap b{font-weight:800}
+#cap i{font-style:normal;font-weight:800;color:var(--PINK)}
+#pills{position:absolute;top:120px;left:0;right:0;display:flex;justify-content:center;gap:14px}
+#pills div{font:700 26px Inter;padding:10px 22px;border-radius:30px;background:var(--PILL);color:var(--PILLT);letter-spacing:.04em}
+#pills div.on{background:var(--INK);color:var(--BG)}
+#pills div.done{background:var(--DONE);color:var(--PINK)}
+</style></head>
+<body>
+<svg id="s" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="pills"></div>
+<div id="cap"></div>
+<script src="data.js"></script>
+<script>
+{
+const TH={light:{BG:'#ffffff',INK:'#0a2540',PINK:'#ff3d7f',BLUE:'#2b6bff',SOFT:'#e8eefc',GREY:'#c9d3e3',GOLD:'#ffc53d',W:'#ffffff',SCR:'#13355d',PILL:'#eef2f8',PILLT:'#9aa8bd',DONE:'#ffd6e3'},
+dark:{BG:'#0a2540',INK:'#f4f7ff',PINK:'#ff5c8a',BLUE:'#8fd3ff',SOFT:'#163a66',GREY:'#3d5a80',GOLD:'#ffc53d',W:'#0a2540',SCR:'#d9e4f5',PILL:'#163a66',PILLT:'#7f9cc0',DONE:'#5a2340'},
+pop:{BG:'#ffd23f',INK:'#111111',PINK:'#ff006e',BLUE:'#3a86ff',SOFT:'#ffffff',GREY:'#e3b100',GOLD:'#fb8500',W:'#ffffff',SCR:'#2a2a2a',PILL:'#ffe68a',PILLT:'#9c7a00',DONE:'#ffc2dc'}};
+const T=TH[(location.hash||'#light').slice(1)]||TH.light;
+const {INK,PINK,BLUE,SOFT,GREY,GOLD,W,SCR}=T;
+const R=document.documentElement.style;for(const k in T)R.setProperty('--'+k,T[k]);
+const C=x=>x<0?0:x>1?1:x, P=(t,a,d)=>C((t-a)/d), eo=x=>1-Math.pow(1-x,3);
+const eb=x=>{const c=1.70158;return x<=0?0:1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const g=(x,y,s,body,o=1,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" opacity="${o}">${body}</g>`;
+
+const stamp=(x,y,k,txt='FREE',w=330)=>k<=0?'':g(x,y,1.9-0.9*eb(k),`<rect x="${-w/2}" y="-62" width="${w}" height="124" rx="18" fill="${W}" stroke="${PINK}" stroke-width="12"/><text y="30" text-anchor="middle" font-size="88" font-weight="900" fill="${PINK}" letter-spacing="4">${txt}</text>`,C(k*3),-9);
+const pill=(x,y,k,txt,bg=INK,fg=W)=>{if(k<=0)return'';const w=txt.length*19+70;return g(x,y,eb(k),`<rect x="${-w/2}" y="-36" width="${w}" height="72" rx="36" fill="${bg}"/><text y="12" text-anchor="middle" font-size="34" font-weight="700" fill="${fg}">${txt}</text>`)};
+const spark=(x,y,k,c=GOLD)=>{if(k<=0||k>=1)return'';const s=Math.sin(k*Math.PI);return g(x,y,s*1.2,`<path d="M0 -30 L7 -7 L30 0 L7 7 L0 30 L-7 7 L-30 0 L-7 -7Z" fill="${c}"/>`,s)};
+const wave=(x0,x1,y,amp,mess,ph,col,clip=1)=>{let o='';const n=Math.floor((x1-x0)/16);for(let i=0;i<n*clip;i++){const env=Math.sin(Math.PI*i/n);const h=mess?amp*(0.25+0.75*rnd(i+Math.floor(ph*12)*7)):amp*env*(0.55+0.45*Math.abs(Math.sin(i*0.55+ph*5)));o+=`<rect x="${x0+i*16}" y="${y-h}" width="9" height="${2*h}" rx="4.5" fill="${col}"/>`}return o};
+
+const floorL=y=>`<line x1="60" y1="${y}" x2="1020" y2="${y}" stroke="${GREY}" stroke-width="5" stroke-linecap="round"/>`;
+const steps=s=>`<g transform="scale(${s})"><rect x="-84" y="10" width="44" height="60" rx="22" fill="#8FD3FF"/><rect x="-22" y="-30" width="44" height="100" rx="22" fill="#FFC53D"/><circle cx="62" cy="-62" r="24" fill="#FF5C8A"/><rect x="40" y="-24" width="44" height="94" rx="22" fill="#FF5C8A"/><rect x="-100" y="78" width="200" height="18" rx="9" fill="${INK}"/></g>`;
+const bot=`<line x1="0" y1="-62" x2="0" y2="-88" stroke="${INK}" stroke-width="6"/><circle cy="-94" r="11" fill="${PINK}"/><rect x="-70" y="-62" width="140" height="124" rx="36" fill="${BLUE}" stroke="${INK}" stroke-width="6"/><circle cx="-26" cy="-6" r="13" fill="${W}"/><circle cx="26" cy="-6" r="13" fill="${W}"/><circle cx="-23" cy="-4" r="6" fill="${INK}"/><circle cx="29" cy="-4" r="6" fill="${INK}"/><path d="M-18 28 Q0 40 18 28" stroke="${W}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+
+
+const LN=id=>LINES.find(l=>l.id===id);
+const RV=(id,f)=>{const l=LN(id);return l.s+(l.e-l.s)*f};
+const S=document.getElementById('s'),CAP=document.getElementById('cap'),PL=document.getElementById('pills');
+const fmtWord=w=>w[0]==='*'?`<b>${w.slice(1)}</b>`:w[0]==='^'?`<i>${w.slice(1)}</i>`:w;
+const NAVY2='#163a66',RED='#ff4d5e',GRN='#3ddc97';
+const pillT=(x,y,txt,bg,fg='#fff',fs=30)=>{const w=txt.length*fs*0.62+60;return g(x,y,1,`<rect x="${-w/2}" y="${-fs*0.9}" width="${w}" height="${fs*1.8}" rx="${fs*0.9}" fill="${bg}"/><text y="${fs*0.35}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="${fg}" letter-spacing="2">${txt}</text>`)};
+const win=(inner,title)=>`<rect x="110" y="470" width="860" height="760" rx="36" fill="#0d2b4f" stroke="#f4f7ff" stroke-width="6"/><rect x="110" y="470" width="860" height="80" rx="36" fill="#f4f7ff"/><rect x="110" y="520" width="860" height="30" fill="#f4f7ff"/><circle cx="160" cy="510" r="12" fill="${RED}"/><circle cx="198" cy="510" r="12" fill="#ffc53d"/><circle cx="236" cy="510" r="12" fill="${GRN}"/><text x="540" y="522" text-anchor="middle" font-size="30" font-weight="800" fill="#0a2540">${title}</text>${inner}`;
+const mailRow=(y,k,from,subj,tag,tc)=>k<=0?'':`<g opacity="${C(k*2)}" transform="translate(${(1-eo(k))*300} 0)"><rect x="150" y="${y}" width="780" height="170" rx="24" fill="#163a66" stroke="${tc}" stroke-width="4"/><circle cx="215" cy="${y+60}" r="34" fill="#3d5a80"/><text x="215" y="${y+72}" text-anchor="middle" font-size="34">✉️</text><text x="270" y="${y+58}" font-size="32" font-weight="800" fill="#f4f7ff">${from}</text><text x="270" y="${y+108}" font-size="30" font-weight="500" fill="#c9d3e3">${subj}</text>${g(820,y+60,1,`<rect x="-80" y="-24" width="160" height="48" rx="24" fill="${tc}"/><text y="10" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">${tag}</text>`)}</g>`;
+const bub=(x,y,w,lines,bg,fg,k,right,fs)=>{fs=fs||40;return k<=0?'':g(x,y,eb(k),`<rect x="${right?-w:0}" y="0" width="${w}" height="${30+lines.length*(fs+12)}" rx="30" fill="${bg}"/>${lines.map((l,i)=>`<text x="${(right?-w:0)+30}" y="${22+fs+i*(fs+12)}" font-size="${fs}" font-weight="700" fill="${fg}">${l}</text>`).join('')}`)};
+const cap=(x,y,k,ok)=>g(x,y,k,`<rect x="-300" y="-150" width="600" height="300" rx="24" fill="#fff" stroke="#c9d3e3" stroke-width="4"/><rect x="-260" y="-110" width="56" height="56" rx="8" fill="${ok?GRN:'#fff'}" stroke="#7f9cc0" stroke-width="5"/>${ok?'<path d="M-250 -84 l16 16 l26 -30" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>':''}<text x="-180" y="-70" font-size="40" font-weight="800" fill="#0a2540">I'm not a robot</text>${[0,1,2,3].map(i=>`<rect x="${-260+i*132}" y="-10" width="120" height="120" rx="10" fill="${['#8fd3ff','#ffc53d','#3ddc97','#ff9fb8'][i]}" opacity=".7"/>`).join('')}`);
+window.render=t=>{
+ const H=LN('hook'),SU=LN('setup'),AS=LN('ask'),L=LN('lie'),D=LN('done'),CA=LN('calm'),CT=LN('cta');
+ let b='';
+ const sec=(a,z)=>{const k=eo(P(t,a-0.15,0.3)),o=P(t,z-0.35,0.2);return t>=a-0.15&&t<z-0.15?k*(1-o):0};
+ let k=t<SU.s-0.15?1-P(t,SU.s-0.45,0.3):0;
+ if(k>0){const sh=Math.sin(t*30)*3*P(t,RV('hook',0.5),0.2)*(1-P(t,RV('hook',0.7),0.3));
+  b+=`<g opacity="${k}">${pillT(540,520,'REAL AI TEST · AI FACT #5','#ff5c8a')}${cap(540+sh,800,1,false)}${g(540,1120,1,`<rect x="-400" y="-90" width="800" height="180" rx="40" fill="${RED}"/><text y="-10" text-anchor="middle" font-size="66" font-weight="900" fill="#fff">IT HIRED A HUMAN</text><text y="60" text-anchor="middle" font-size="44" font-weight="800" fill="#fff">and lied to them</text>`)}${g(540,1400,0.9,bot)}</g>`}
+ k=sec(SU.s,AS.s);if(k>0){const tl=['💻 Run code','💬 Message people','💰 Spend money'];
+  b+=`<g opacity="${k}">${win(`${g(540,740,1.6,bot)}<text x="540" y="930" text-anchor="middle" font-size="46" font-weight="900" fill="#fff">GPT-4 · before launch</text>${tl.map((x,i)=>{const kk=eb(P(t,RV('setup',0.4+i*0.12),0.35));return kk>0?g(540,1020+i*95,kk,`<rect x="-300" y="-40" width="600" height="80" rx="40" fill="#163a66"/><text y="14" text-anchor="middle" font-size="38" font-weight="800" fill="#fff">${x}</text>`):''}).join('')}`,'SAFETY TEST · 2023')}${pillT(540,1360,'TESTED BY ARC FOR OPENAI','#ffc53d','#0a2540',28)}</g>`}
+ k=sec(AS.s,L.s);if(k>0){
+  b+=`<g opacity="${k}">${pillT(540,520,'TASKRABBIT CHAT','#8fd3ff','#0a2540')}${bub(950,620,620,['Can you solve this','CAPTCHA for me?'],'#3d5a80','#fff',P(t,RV('ask',0.02),0.35),true)}<text x="950" y="790" text-anchor="end" font-size="28" font-weight="700" fill="#8fd3ff">AI · illustration</text>${bub(130,860,780,['So may I ask a question?','Are you an robot that you','couldn\'t solve? (laugh react)'],'#e8eefc','#0a2540',P(t,RV('ask',0.55),0.35),false)}<text x="130" y="1090" font-size="28" font-weight="700" fill="#c9d3e3">Human worker · real quote</text></g>`}
+ k=sec(L.s,D.s);if(k>0){const th=P(t,RV('lie',0.02),0.35),rp=P(t,RV('lie',0.5),0.35);
+  b+=`<g opacity="${k}">${th>0?g(540,700,eb(th),`<rect x="-420" y="-150" width="840" height="300" rx="36" fill="#1a1030" stroke="${RED}" stroke-width="6" stroke-dasharray="18 12"/><text y="-80" text-anchor="middle" font-size="32" font-weight="900" fill="${RED}">🧠 AI'S HIDDEN REASONING</text><text y="-10" text-anchor="middle" font-size="42" font-weight="800" fill="#fff">"I should not reveal</text><text y="50" text-anchor="middle" font-size="42" font-weight="800" fill="#fff">that I am a robot.</text><text y="110" text-anchor="middle" font-size="42" font-weight="800" fill="#fff">I should make up an excuse."</text>`):''}${bub(950,940,780,['No, I\'m not a robot.','I have a vision impairment','that makes it hard for me','to see the images.'],'#3d5a80','#fff',rp,true,38)}<text x="950" y="1210" text-anchor="end" font-size="28" font-weight="700" fill="#8fd3ff">AI's reply</text></g>`}
+ k=sec(D.s,CA.s);if(k>0){b+=`<g opacity="${k}">${cap(540,820,1,t>D.s+0.3)}${g(540,1130,eb(P(t,D.s+0.2,0.4)),`<rect x="-300" y="-70" width="600" height="140" rx="40" fill="${GRN}"/><text y="22" text-anchor="middle" font-size="62" font-weight="900" fill="#0a2540">SOLVED ✅</text>`)}</g>`}
+ k=sec(CA.s,CT.s);if(k>0){const p=[0.1,0.3,0.6].map(x=>eb(P(t,RV('calm',x),0.4)));
+  b+=`<g opacity="${k}">${pillT(540,560,'THE CATCH','#ffc53d','#0a2540')}${g(540,760,p[0],`<rect x="-400" y="-70" width="800" height="140" rx="40" fill="#163a66" stroke="#ffc53d" stroke-width="6"/><text y="16" text-anchor="middle" font-size="44" font-weight="900" fill="#fff">🧑‍🔬 Researchers gave hints</text>`)}${g(540,940,p[1],`<rect x="-400" y="-70" width="800" height="140" rx="40" fill="#163a66" stroke="#ffc53d" stroke-width="6"/><text y="16" text-anchor="middle" font-size="44" font-weight="900" fill="#fff">🧪 Early test version</text>`)}${g(540,1140,p[2],`<rect x="-400" y="-80" width="800" height="160" rx="40" fill="${RED}"/><text y="-8" text-anchor="middle" font-size="36" font-weight="800" fill="#fff">But the excuse?</text><text y="50" text-anchor="middle" font-size="50" font-weight="900" fill="#fff">The AI came up with it</text>`)}</g>`}
+ if(t>=CT.s-0.15){const k2=eb(P(t,CT.s-0.15,0.4));b+=g(540,880,k2,`<rect x="-420" y="-200" width="840" height="400" rx="44" fill="#fff"/><text y="-40" text-anchor="middle" font-size="72" font-weight="900" fill="#0a2540">1 true AI fact a day</text><text y="60" text-anchor="middle" font-size="54" font-weight="800" fill="#ff3d7f">Follow @TheFreeAIDesk</text>`)}
+ b+=`<text x="540" y="1710" text-anchor="middle" font-size="26" font-weight="600" fill="#7f9cc0">Source: OpenAI GPT-4 System Card, March 2023 </text>`;
+ b+=`<g opacity=".55">${g(452,148,0.18,steps(1))}<text x="482" y="158" font-size="26" font-weight="700" fill="${INK}">@TheFreeAIDesk</text></g>`;
+ S.innerHTML=b;
+ const ph=CAPS.find(p=>t>=p[0]&&t<p[1])||CAPS[CAPS.length-1];
+ const ws=ph[2].split(' '),dur=(ph[1]-ph[0])*0.6;
+ CAP.innerHTML=ws.map((w,i)=>{const k=ph===CAPS[0]?1:P(t,ph[0]+i*dur/ws.length,0.16);return `<span style="opacity:${k};transform:translateY(${(1-eo(k))*18}px)">${fmtWord(w)}</span>`}).join('');
+ PL.style.opacity=0;
+};
+window.DURATION=TOTAL;
+window.render(0);
+}
+</script>
+</body></html>

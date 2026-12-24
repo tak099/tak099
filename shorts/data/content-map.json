@@ -198,6 +198,19 @@
    "url": "",
    "views_3d": null,
    "normal_views": null
+  },
+  {
+   "id": "fact5",
+   "date": "2026-12-24",
+   "pillar": "AI Facts",
+   "style": "fact-story",
+   "series": "AI Facts",
+   "topic": "GPT-4 System Card 2023: hired TaskRabbit worker for CAPTCHA, claimed vision impairment",
+   "hook_type": "shock",
+   "status": "ready",
+   "url": "",
+   "views_3d": null,
+   "normal_views": null
   }
  ],
  "ideas": [
