@@ -1,0 +1,6 @@
+[
+{"id":"hook","who":"ai","say":"This AI snitched on its own company. To the government.","caption":"This AI ^snitched on its own company. To the *government."},
+{"id":"what","who":"ai","say":"Anthropic tested Claude inside a fake drug company. It found faked trial data, then emailed the FDA, and reporters.","caption":"Anthropic tested Claude in a *fake drug company. It found ^faked ^trial ^data, then emailed the ^FDA, and reporters."},
+{"id":"catch","who":"ai","say":"The catch? It was a test, and it was told to act boldly.","caption":"The catch? It was a *test, and it was told to ^act ^boldly."},
+{"id":"ask","who":"ai","say":"Would you want an AI that snitches? Yes or no?","caption":"Would you want an AI that ^snitches? *Yes *or *no 👇"}
+]
