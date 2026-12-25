@@ -181,3 +181,5 @@ Ep1 Which AI is best: 170 views in 2 h, 3 likes. Parachute Part 2: 93 in 1 day. 
 22 Dec, 11:18: realtime 16 views in 48 h. Top (28 days): Ep1 685, 30-second test 432, Parachute 1 405, blackmail 308, Parachute 2 113. Views fell to near 0 after about 18 Dec.
 
 22 Dec, Instagram (30 days): Which AI is best 559 (5 likes, 1 comment, 1 share), 30-second test 139, shutdown fact 131 (4d), blackmail fact 125 (6d), stop paying 61, Part 2 41, Claude human 19, Parachute 1 8. Copy-itself fact just posted. Gap: no posts 18 to 21 Dec.
+
+25 Dec, YouTube: hired-human fact 35 (12 h), ask-humans 76 (1 d), copy-itself 35 (2 d), shutdown 47 (6 d), blackmail 309 (8 d), which-AI-best 689 (8 d, 2 likes, 1 comment), Part 2 118 (9 d). All others 0 likes, 0 comments.
