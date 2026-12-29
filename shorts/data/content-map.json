@@ -233,7 +233,7 @@
    "series": "AI News",
    "topic": "OpenAI EIM-1 agents held virtual wedding, trained \"daughter\" model",
    "hook_type": "shock",
-   "status": "backup (replaced by news2)",
+   "status": "posted",
    "url": "",
    "views_3d": null,
    "normal_views": null
@@ -259,7 +259,7 @@
    "series": "AI News",
    "topic": "Viral AI avatar Emma (Nuance Labs) uses licensed face and voice of actress Courtney Goffney",
    "hook_type": "curiosity",
-   "status": "ready",
+   "status": "posted",
    "url": "",
    "views_3d": null,
    "normal_views": null
